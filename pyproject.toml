@@ -34,3 +34,8 @@ geopositioning-and-navigation = "geopositioning_and_navigation:main"
 [build-system]
 requires = ["uv_build>=0.12.13,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "nbconvert>=7.17.2",
+]

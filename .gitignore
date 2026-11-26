@@ -17,3 +17,9 @@ Testing.ipynb
 #!ourdata/ColombiaDepartments.json
 #!ourdata/Catálogo_Nacional_de_Estaciones_del_IDEAM_20260822.csv
 #!ourdata/DivisionPoliticoAdministrativa_Septiembre_2026.gpkg
+# InSAR: raw Sentinel-1 products, generated SNAP/SNAPHU outputs and credentials
+InSAR/data/*.zip
+InSAR/proceso/**
+InSAR/*.zip
+InSAR/.env
+*.img
