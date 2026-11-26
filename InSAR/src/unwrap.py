@@ -43,17 +43,37 @@ def fix_config(folder: Path) -> tuple[list[str], str]:
     return command, coh
 
 
+def _pid_alive(pid: int) -> bool:
+    import os
+    try:
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
 def run(folder: Path, force: bool = False) -> Path:
-    """Run SNAPHU in ``folder``. Returns the ``UnwPhase*.snaphu.hdr`` header to import back into SNAP."""
-    done = folder / "snaphu.done"
+    """Run SNAPHU in ``folder``. Returns the ``UnwPhase*.snaphu.hdr`` header to import back into SNAP.
+
+    A ``snaphu.lock`` file (holding the PID of the running SNAPHU) prevents two processes from unwrapping the
+    same interferogram; a second caller waits for the first to finish instead.
+    """
+    import os
+    done, lock = folder / "snaphu.done", folder / "snaphu.lock"
+    while lock.is_file() and _pid_alive(int(lock.read_text().split()[0] or 0)) and not done.is_file():
+        time.sleep(30)
     if done.is_file() and list(folder.glob("UnwPhase*.snaphu.img")) and not force:
         print(f"  SNAPHU                       exists  {folder.relative_to(cfg.ROOT)}")
     else:
         command, coh = fix_config(folder)
         t0 = time.time()
-        r = subprocess.run([str(find_snaphu())] + command[1:], cwd=folder, capture_output=True, text=True)
-        if r.returncode != 0:
-            raise RuntimeError(f"SNAPHU failed:\n{(r.stdout + r.stderr)[-2500:]}")
+        proc = subprocess.Popen([str(find_snaphu())] + command[1:], cwd=folder, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True)
+        lock.write_text(f"{proc.pid}\n")
+        out, _ = proc.communicate()
+        lock.unlink(missing_ok=True)
+        if proc.returncode != 0:
+            raise RuntimeError(f"SNAPHU failed:\n{out[-2500:]}")
         done.write_text(f"{time.time() - t0:.0f}\n")
         print(f"  SNAPHU                       {time.time() - t0:6.0f} s  (CORRFILE = {coh})")
     return next(folder.glob("UnwPhase*.snaphu.hdr"))

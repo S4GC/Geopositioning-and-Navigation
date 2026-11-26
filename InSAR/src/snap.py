@@ -78,7 +78,12 @@ def prepare_image(label: str, region=cfg.PROCESSING_REGION) -> dict[str, Path]:
         raise FileNotFoundError(f"Image {label} is not in data/ yet. Run src/download_s1.py first.")
     out = {}
     folder = cfg.IMAGES_DIR / label
-    for sw, (first, last) in md.bursts_for(scene.path, region).items():
+    # Image B defines the burst set; every other image uses the bursts covering the same ground (burst numbers
+    # differ between frames), so all four pairs share one geographic extent.
+    template = cfg.resolve_scene("B").path
+    template_ranges = md.bursts_for(template, region)
+    ranges = template_ranges if label == "B" else md.matching_bursts(scene.path, template, template_ranges)
+    for sw, (first, last) in ranges.items():
         split = gpt("TOPSAR-Split", folder / f"{sw}_split.dim", [scene.path], subswath=sw,
                     selectedPolarisations=cfg.POLARISATION, firstBurstIndex=first, lastBurstIndex=last)
         out[sw] = gpt("Apply-Orbit-File", folder / f"{sw}_split_Orb.dim", [split],

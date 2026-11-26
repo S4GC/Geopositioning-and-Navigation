@@ -110,6 +110,25 @@ def bursts_for(product: Path, region) -> dict[str, tuple[int, int]]:
     return select_bursts([product], region)
 
 
+def matching_bursts(product: Path, template: Path, template_ranges: dict[str, tuple[int, int]]) -> dict[str, tuple[int, int]]:
+    """Bursts of ``product`` that image the same ground as the selected bursts of ``template``.
+
+    All Sentinel-1 units share one burst grid, but frames are cut at different times, so burst *numbers* differ
+    between products. A burst of ``product`` matches when its centroid falls inside a selected template burst
+    of the same sub-swath. Using one template (image B) gives every pair the same geographic extent.
+    """
+    out = {}
+    tmpl = [b for b in burst_footprints(Path(template))
+            if b.subswath in template_ranges and template_ranges[b.subswath][0] <= b.index <= template_ranges[b.subswath][1]]
+    for sw in template_ranges:
+        polys = [b.polygon for b in tmpl if b.subswath == sw]
+        idx = [b.index for b in burst_footprints(Path(product))
+               if b.subswath == sw and any(p.contains(b.polygon.centroid) for p in polys)]
+        if idx:
+            out[sw] = (min(idx), max(idx))
+    return out
+
+
 # ----------------------------------------------------------------------------------------------
 # SNAP BEAM-DIMAP products (.dim)
 # ----------------------------------------------------------------------------------------------

@@ -234,8 +234,64 @@ def compare_fields(x: np.ndarray, y: np.ndarray, mask: np.ndarray) -> dict:
             "Pearson r": float(np.corrcoef(x[m], y[m])[0, 1])}
 
 
+def fit_plane(field: np.ndarray, grid: GeoRaster, mask: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Least-squares plane a·lon + b·lat + c over ``mask``. Returns (coefficients, plane evaluated on the grid).
+
+    A plane is the standard first-order model of orbit/ionosphere/troposphere ramps. On this track it mostly absorbs
+    block offsets between the inland basin and the coastal belt (see ``integer_cycles``), so a "ramp" is not
+    necessarily smooth. It is never removed from a *coseismic* field, whose long-wavelength part is real signal: it
+    is used on null pairs and on differences between pairs.
+    """
+    lon, lat = np.meshgrid(grid.lon, grid.lat)
+    m = mask & np.isfinite(field)
+    A = np.c_[lon[m], lat[m], np.ones(m.sum())]
+    coef, *_ = np.linalg.lstsq(A, field[m].astype(float), rcond=None)
+    return coef, (coef[0] * lon + coef[1] * lat + coef[2]).astype(np.float32)
+
+
+def ramp_summary(coef: np.ndarray, lat0: float = 10.45) -> dict:
+    """Plane gradient in cm/km (east and north components) and total magnitude."""
+    ge = coef[0] / (111.32 * np.cos(np.radians(lat0)))
+    gn = coef[1] / 110.57
+    return {"ramp east (cm/km)": float(ge), "ramp north (cm/km)": float(gn), "ramp magnitude (cm/km)": float(np.hypot(ge, gn))}
+
+
 def noise_floor(res: PairResult) -> dict:
     """Spread of a null pair over reliable pixels: an empirical InSAR noise level (atmosphere + decorrelation)."""
-    v = res.los_cm[res.reliable()]
+    rel = res.reliable()
+    v = res.los_cm[rel]
+    coef, plane = fit_plane(res.los_cm, res.grid, rel)
+    d = (res.los_cm - plane)[rel]
     return {"pixels": int(v.size), "std (cm)": float(v.std()), "P5-P95 half-range (cm)": float((np.percentile(v, 95) - np.percentile(v, 5)) / 2),
-            "MAD·1.4826 (cm)": float(1.4826 * np.median(np.abs(v - np.median(v))))}
+            "MAD·1.4826 (cm)": float(1.4826 * np.median(np.abs(v - np.median(v)))), **ramp_summary(coef),
+            "std after plane removal (cm)": float(d.std()),
+            "MAD·1.4826 after plane removal (cm)": float(1.4826 * np.median(np.abs(d - np.median(d))))}
+
+
+def integer_cycles(diff_cm: np.ndarray, mask: np.ndarray, fringe_cm: float) -> tuple[float, np.ndarray, np.ndarray]:
+    """Split a closure field into whole fringes and a remainder.
+
+    Wrapped interferograms close (φ_AD = φ_AB + φ_BC + φ_CD modulo 2π, up to multilook/filter effects), so the
+    closure of the *unwrapped* fields can only be whole fringes, i.e. phase-unwrapping disagreements, plus a
+    small remainder. The reference constants of each pair add a common fractional offset, estimated as a circular
+    mean. Returns (offset in fringes, integer fringe count k on the grid, remainder in fringes on the grid).
+    """
+    x = diff_cm / fringe_cm
+    offset = float(np.angle(np.mean(np.exp(2j * np.pi * x[mask & np.isfinite(x)]))) / (2 * np.pi))
+    k = np.round(x - offset)
+    return offset, k, x - offset - k
+
+
+def zone_cycles(k: np.ndarray, diff_cm: np.ndarray, res: PairResult, mask: np.ndarray, zones: dict = cfg.ZONES,
+                min_pixels: int = 100) -> pd.DataFrame:
+    """Dominant integer fringe count (mode of ``k``) and its share, plus the median difference, per zone."""
+    rows = {}
+    for name, box in zones.items():
+        m = mask & res.grid.mask_box(*box) & np.isfinite(k)
+        if m.sum() < min_pixels:
+            continue
+        vals, counts = np.unique(k[m], return_counts=True)
+        rows[name] = {"pixels": int(m.sum()), "dominant k (fringes)": int(vals[counts.argmax()]),
+                      "share of pixels with that k (%)": 100 * counts.max() / m.sum(),
+                      "median difference (cm)": float(np.median(diff_cm[m]))}
+    return pd.DataFrame(rows).T

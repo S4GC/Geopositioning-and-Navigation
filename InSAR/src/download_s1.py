@@ -52,6 +52,7 @@ CDSE_DOWNLOAD = "https://download.dataspace.copernicus.eu/odata/v1/Products({id}
 CDSE_TOKEN = "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token"
 ASF_SEARCH = "https://api.daac.asf.alaska.edu/services/search/param"
 REGISTRY = cfg.PROCESO / "scenes.json"
+PARALLEL_CONNECTIONS = 4   # CDSE limit on concurrent downloads per user
 SEARCH_CACHE = cfg.LITERATURE / "cdse_search_track33.json"
 
 
@@ -292,37 +293,73 @@ def _manifest_md5(manifest: Path) -> dict[str, str]:
     return out
 
 
-def download_cdse_nodes(product: dict, creds) -> Path:
+def _is_skipped(rel: str, polarisations) -> bool:
+    """Measurement TIFFs of polarisations the pipeline does not use (annotation XMLs are always kept)."""
+    import re
+    if polarisations is None or not rel.startswith("measurement/"):
+        return False
+    m = re.search(r"-slc-(vv|vh|hh|hv)-", rel)
+    return bool(m) and m.group(1).upper() not in {p.upper() for p in polarisations}
+
+
+def download_cdse_nodes(product: dict, creds, polarisations=(cfg.POLARISATION,)) -> Path:
+    """Download a product file by file. ``polarisations=None`` fetches every measurement TIFF; by default only
+    the polarisation the pipeline processes (VV), which SNAP reads fine and saves ~45 % of the volume."""
     import zipfile
     target = cfg.DATA / f"{product['name']}.zip"
     safe_name = f"{product['name']}.SAFE"
     staging = cfg.DATA / f"{safe_name}.download"
     cs = _CdseSession(creds)
     files = _with_retries(lambda: _list_files(cs, product["id"], [safe_name]), staging)
+    skipped = [p for p in files if _is_skipped("/".join(p[0][1:]), polarisations)]
+    files = [p for p in files if p not in skipped]
+    if skipped:
+        print(f"    skipping {len(skipped)} measurement file(s) of unused polarisations "
+              f"({sum(s for _, s in skipped) / 1e9:.2f} GB)", flush=True)
     total = sum(size for _, size in files)
     print(f"    {len(files)} files, {total / 1e9:.2f} GB (file-by-file, resumable)", flush=True)
-    t0, got = time.time(), 0
-    for parts, size in sorted(files, key=lambda x: x[1]):      # small files (manifest, annotation) first
+    t0 = time.time()
+
+    def fetch(item):
+        parts, size = item
         local = staging.joinpath(*parts[1:])
         local.parent.mkdir(parents=True, exist_ok=True)
         if not (local.is_file() and local.stat().st_size == size):
-            _with_retries(lambda: _stream(cs.get(), _node_url(product["id"], parts, value=True), local,
-                                          expected_size=size, quiet=size < 50_000_000), local)
-        got += size
-        if size > 50_000_000:
-            print(f"    {got / 1e9:6.2f} / {total / 1e9:.2f} GB  ({got / max(time.time() - t0, 1) / 1e6:.1f} MB/s average)  {parts[-1][:45]}", flush=True)
+            # one session per file: requests.Session is not thread-safe
+            own = _CdseSession(creds)
+            _with_retries(lambda: _stream(own.get(), _node_url(product["id"], parts, value=True), local,
+                                          expected_size=size, quiet=True), local)
+        return parts[-1], size
+
+    # Small files first (manifest, annotation), then the measurement TIFFs in parallel: CDSE throttles each
+    # connection, and allows up to 4 concurrent connections per user.
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    got = 0
+    with ThreadPoolExecutor(max_workers=PARALLEL_CONNECTIONS) as pool:
+        futures = [pool.submit(fetch, it) for it in sorted(files, key=lambda x: x[1])]
+        for fut in as_completed(futures):
+            name, size = fut.result()
+            got += size
+            if size > 50_000_000:
+                print(f"    done {name[:45]}  {got / 1e9:6.2f} / {total / 1e9:.2f} GB  "
+                      f"({got / max(time.time() - t0, 1) / 1e6:.2f} MB/s average)", flush=True)
     checks = _manifest_md5(staging / "manifest.safe")
     bad = [rel for rel, md5 in checks.items() if (staging / rel).is_file() and _md5(staging / rel) != md5]
-    missing = [rel for rel in checks if not (staging / rel).is_file()]
+    missing = [rel for rel in checks if not (staging / rel).is_file() and not _is_skipped(rel, polarisations)]
     if bad or missing:
         for rel in bad:
             (staging / rel).unlink()
         raise RuntimeError(f"MD5 check failed for {bad}, missing {missing}; re-run to fetch them again")
-    print(f"    MD5 verified for all {len(checks)} files listed in manifest.safe; packing {target.name}", flush=True)
+    n_checked = sum(1 for rel in checks if (staging / rel).is_file())
+    print(f"    MD5 verified for {n_checked} files ({len(checks) - n_checked} skipped measurement files of unused "
+          f"polarisations); packing {target.name}", flush=True)
     tmp = target.with_suffix(".zip.tmp")
     with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as z:
         for f in sorted(p for p in staging.rglob("*") if p.is_file()):
-            z.write(f, f"{safe_name}/{f.relative_to(staging).as_posix()}")
+            rel = f.relative_to(staging).as_posix()
+            # SNAP mis-maps bands when only *some* sub-swaths have a polarisation's TIFF: pack a consistent set.
+            if not rel.endswith(".part") and not _is_skipped(rel, polarisations):
+                z.write(f, f"{safe_name}/{rel}")
     tmp.rename(target)
     import shutil
     shutil.rmtree(staging)
@@ -330,8 +367,19 @@ def download_cdse_nodes(product: dict, creds) -> Path:
 
 
 def _with_retries(attempt, target: Path, max_attempts: int = 30):
-    """Call ``attempt`` (returning its value), retrying and resuming ``.part`` files after dropped connections."""
-    for n in range(1, max_attempts + 1):
+    """Call ``attempt`` (returning its value), retrying and resuming ``.part`` files after dropped connections.
+
+    Only attempts that make no progress count against ``max_attempts``: an unstable server that drops the
+    connection every few hundred MB still completes the file.
+    """
+    part = target.with_suffix(target.suffix + ".part")
+    last_size, n = -1, 0
+    while True:
+        size_now = part.stat().st_size if part.exists() else 0
+        n = 1 if size_now > last_size and last_size >= 0 else n + 1
+        last_size = size_now
+        if n > max_attempts:
+            break
         try:
             return attempt()
         except (requests.exceptions.ConnectionError, requests.exceptions.ChunkedEncodingError,
@@ -346,7 +394,7 @@ def _with_retries(attempt, target: Path, max_attempts: int = 30):
     raise RuntimeError(f"Download of {target.name} failed after {max_attempts} attempts")
 
 
-def download(product: dict, source: str = "cdse") -> Path:
+def download(product: dict, source: str = "cdse", all_polarisations: bool = False) -> Path:
     """Download one product into ``data/`` and verify its MD5 checksum when the catalogue provides one."""
     target = cfg.DATA / f"{product['name']}.zip"
     if target.is_file():
@@ -357,7 +405,7 @@ def download(product: dict, source: str = "cdse") -> Path:
         creds = _credentials("CDSE_USERNAME", "CDSE_PASSWORD")
         if not creds:
             raise RuntimeError("Set CDSE_USERNAME and CDSE_PASSWORD (environment or InSAR/.env).")
-        return download_cdse_nodes(product, creds)   # verified per file against manifest.safe MD5s
+        return download_cdse_nodes(product, creds, polarisations=None if all_polarisations else (cfg.POLARISATION,))
     else:
         creds = _credentials("EARTHDATA_USERNAME", "EARTHDATA_PASSWORD")
         if not creds:
@@ -399,6 +447,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--download", nargs="*", metavar="LABEL", help="labels to download (A B C D); omit to only search")
     ap.add_argument("--source", choices=["cdse", "asf"], default="cdse")
     ap.add_argument("--refresh", action="store_true", help="ignore the cached catalogue search")
+    ap.add_argument("--all-polarisations", action="store_true",
+                    help="also download measurement TIFFs of polarisations the pipeline does not use (VH)")
     a = ap.parse_args(argv)
     if a.refresh:
         SEARCH_CACHE.unlink(missing_ok=True)
@@ -412,7 +462,7 @@ def main(argv: list[str] | None = None) -> None:
         if label not in scenes:
             print(f"  No candidate found for image {label}")
             continue
-        download(scenes[label], source=a.source)
+        download(scenes[label], source=a.source, all_polarisations=a.all_polarisations)
 
 
 if __name__ == "__main__":

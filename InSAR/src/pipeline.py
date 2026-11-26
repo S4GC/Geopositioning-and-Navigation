@@ -69,6 +69,22 @@ def run_pair(pair_name: str, cleanup: bool = True) -> dict:
     return summary
 
 
+def prepare(pair_name: str, cleanup: bool = True) -> Path:
+    """SNAP chain up to the SNAPHU export (multi-core). Returns the SNAPHU folder."""
+    prod = snap.process_pair(pair_name, cleanup=cleanup)
+    return unwrap.export(pair_name, prod["flt"])
+
+
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["BC"]:
-        print(json.dumps(run_pair(name.upper()), indent=2))
+    # python -m src.pipeline [--stage all|prepare] PAIR [PAIR ...]
+    #   all (default): full chain per pair;  prepare: SNAP steps + SNAPHU export only (lets the single-threaded,
+    #   ~10 GB SNAPHU runs of several pairs overlap; a later "all" run skips everything already done).
+    args = sys.argv[1:]
+    stage = "all"
+    if args[:1] == ["--stage"]:
+        stage, args = args[1], args[2:]
+    for name in args or ["BC"]:
+        if stage == "prepare":
+            print(f"{name.upper()}: SNAPHU input ready in {prepare(name.upper())}")
+        else:
+            print(json.dumps(run_pair(name.upper()), indent=2))
