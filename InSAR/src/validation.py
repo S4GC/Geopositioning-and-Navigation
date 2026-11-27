@@ -2,7 +2,11 @@
 
 Sources (queried programmatically where a public API exists, cached under ``proceso/literature/``):
 
-* USGS ComCat FDSN event service: final epicentres and magnitudes of the 24 June 2026 doublet.
+* USGS ComCat FDSN event service: reviewed epicentres and magnitudes of the 24 June 2026 doublet, with the review
+  status and origin update time of each event (``usgs_events``).
+* NASA Earth Observatory article image (NISAR urgent-response map, 13/18 Jun - 25/30 Jun), cached for display.
+* NASA Earthdata (ASF DAAC): NISAR L2 GUNW provisional products read partially over HTTP with an Earthdata login
+  (``src/earthdata.py``): unwrapped phase, ionosphere screen and the per-pixel line-of-sight unit vector.
 * NASA Earthdata GIS ImageServer (web map item 9244f7b07fa64d45ae7cb66c34d1696a): NISAR L-band LOS
   displacement rasters (ascending A162 13-25 Jun, ascending A61 18-30 Jun, descending D54 17-29 Jun).
 * Published values (ESA, NASA Earth Observatory, IAG Geodesy News / SIGGMA preprint) transcribed below,
@@ -83,7 +87,25 @@ def literature_table() -> pd.DataFrame:
 # ------------------------------------------------------------------------------------------------
 # USGS events
 # ------------------------------------------------------------------------------------------------
+def _usgs_detail(event_id: str, refresh: bool = False) -> dict:
+    cache = cfg.LITERATURE / f"usgs_event_{event_id}.json"
+    if refresh or not cache.is_file():
+        r = requests.get(USGS_FDSN, params={"eventid": event_id, "format": "geojson"}, timeout=60,
+                         headers={"User-Agent": "insar-validation-script"})
+        r.raise_for_status()
+        d = r.json()
+        d["retrieved_utc"] = pd.Timestamp.now("UTC").isoformat(timespec="seconds")
+        cache.write_text(json.dumps(d))
+    return json.loads(cache.read_text())
+
+
 def usgs_events(min_mag: float = 5.0, refresh: bool = False) -> pd.DataFrame:
+    """M >= ``min_mag`` events of 24-25 June 2026 from USGS ComCat, with the official (reviewed) origins.
+
+    The regional search lists the events; each one is then read from ComCat's event-detail service, whose preferred
+    origin is the latest official estimate. Review status, origin update time and retrieval time are reported so
+    the provenance of every epicentre in the figures is explicit.
+    """
     cache = cfg.LITERATURE / "usgs_events_20260624.json"
     if refresh or not cache.is_file():
         r = requests.get(USGS_FDSN, params={"format": "geojson", "starttime": "2026-06-24", "endtime": "2026-06-26",
@@ -91,12 +113,50 @@ def usgs_events(min_mag: float = 5.0, refresh: bool = False) -> pd.DataFrame:
                                             "minlongitude": -70, "maxlongitude": -65}, timeout=60)
         r.raise_for_status()
         cache.write_text(r.text)
-    feats = json.loads(cache.read_text())["features"]
-    rows = [{"Event": f["id"], "Magnitude": f["properties"]["mag"], "Type": f["properties"]["magType"],
-             "Time (UTC)": pd.to_datetime(f["properties"]["time"], unit="ms").strftime("%Y-%m-%d %H:%M:%S"),
-             "Place": f["properties"]["place"], "lon": f["geometry"]["coordinates"][0], "lat": f["geometry"]["coordinates"][1],
-             "Depth (km)": f["geometry"]["coordinates"][2]} for f in feats]
+    rows = []
+    for f in json.loads(cache.read_text())["features"]:
+        d = _usgs_detail(f["id"], refresh=refresh)
+        p, (lon, lat, depth) = d["properties"], d["geometry"]["coordinates"]
+        origin = next((o for o in p["products"].get("origin", []) if o["source"] == p["net"]), p["products"]["origin"][0])
+        rows.append({"Event": d["id"], "Magnitude": p["mag"], "Type": p["magType"],
+                     "Time (UTC)": pd.to_datetime(p["time"], unit="ms").strftime("%Y-%m-%d %H:%M:%S"),
+                     "Place": p["place"], "lon": lon, "lat": lat, "Depth (km)": depth,
+                     "Review status": origin["properties"].get("review-status", p["status"]),
+                     "Origin updated (UTC)": pd.to_datetime(origin["updateTime"], unit="ms").strftime("%Y-%m-%d %H:%M"),
+                     "Retrieved (UTC)": d["retrieved_utc"][:16].replace("T", " ")})
     return pd.DataFrame(rows).sort_values("Time (UTC)").set_index("Event")
+
+
+def superseded_origins(events: pd.DataFrame) -> pd.DataFrame:
+    """Non-preferred (automatic) origins still listed by ComCat, plus the early automatic location quoted for the
+    mainshock in the first reports and on the NASA Earth Observatory map (not used anywhere in the analysis)."""
+    rows = []
+    for eid in events.index:
+        d = _usgs_detail(eid)
+        for o in d["properties"]["products"].get("origin", []):
+            pp = o["properties"]
+            if o["source"] != d["properties"]["net"]:
+                rows.append({"Event": eid, "Source network": o["source"], "lat": float(pp["latitude"]), "lon": float(pp["longitude"]),
+                             "Magnitude": pp.get("magnitude"), "Status": pp.get("review-status", ""),
+                             "Issued (UTC)": pd.to_datetime(o["updateTime"], unit="ms").strftime("%Y-%m-%d %H:%M")})
+    q = cfg.EARLY_AUTOMATIC_MAINSHOCK
+    rows.append({"Event": cfg.USGS_EVENT_IDS["mainshock"], "Source network": "early reports / NASA EO map", "lat": q["lat"],
+                 "lon": q["lon"], "Magnitude": 7.5, "Status": "automatic (superseded; no longer listed in ComCat)", "Issued (UTC)": "2026-06-24"})
+    return pd.DataFrame(rows).set_index("Event")
+
+
+NASA_EO_IMAGE = ("https://assets.science.nasa.gov/content/dam/science/esd/eo/images/iotd/2026/"
+                 "where-venezuela%E2%80%99s-earthquakes-shifted-the-ground/venezuela_nisar_20260630.jpg")
+
+
+def nasa_eo_image(refresh: bool = False) -> Path:
+    """NASA Earth Observatory map 'Where Venezuela's Earthquakes Shifted the Ground' (10 July 2026), cached locally."""
+    out = cfg.LITERATURE / "nasa_eo_venezuela_nisar_20260630.jpg"
+    if refresh or not out.is_file():
+        r = requests.get(NASA_EO_IMAGE, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        out.write_bytes(r.content)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------
@@ -230,3 +290,100 @@ def nisar_comparison(res: PairResult, heading_deg: float, min_pixels: int = 2000
         out["rows"].append(row)
     out["table"] = pd.DataFrame(out["rows"]).set_index("NISAR layer")
     return out
+
+
+# ------------------------------------------------------------------------------------------------
+# NISAR GUNW (Earthdata) with the true line-of-sight geometry
+# ------------------------------------------------------------------------------------------------
+def nisar_gunw_on_grid(layer: str, res: PairResult, ionosphere: bool = True, min_coherence: float = 0.0) -> dict:
+    """NISAR GUNW LOS displacement (cm, + toward NISAR) and LOS unit vector resampled onto the Sentinel-1 grid.
+
+    Sign: the GUNW unwrapped phase satisfies d_away = λ/(4π)·(φ − φ_iono). This was verified against the NASA
+    ImageServer layer built from the same pair (positive = away; r = 0.996, slope 0.94 after its deramping).
+    Pixels with connected component 0 (unreliable unwrapping) are masked. Granules of the same layer are mosaicked.
+    """
+    import rasterio
+    from rasterio.transform import from_origin
+    from rasterio.warp import Resampling, reproject
+    from .earthdata import nisar_gunw
+    g = res.grid
+    dst_tr = from_origin(g.lon[0] - (g.lon[1] - g.lon[0]) / 2, g.lat[0] - (g.lat[1] - g.lat[0]) / 2,
+                         g.lon[1] - g.lon[0], g.lat[0] - g.lat[1])
+    out = {k: np.full(g.shape, np.nan, np.float32) for k in ("toward_cm", "e", "n", "u", "coherence", "incidence")}
+    meta = []
+    for path in nisar_gunw(layer):
+        with rasterio.open(path) as d:
+            b = {name: d.read(i) for i, name in enumerate(d.descriptions, 1)}
+            lam = float(d.tags()["wavelength_m"])
+            meta.append(d.tags())
+
+            def warp(a, how=Resampling.bilinear):
+                o = np.full(g.shape, np.nan, np.float32)
+                reproject(a.astype(np.float32), o, src_transform=d.transform, src_crs=d.crs, dst_transform=dst_tr,
+                          dst_crs="EPSG:4326", resampling=how, src_nodata=np.nan, dst_nodata=np.nan)
+                return o
+            phi = b["unwrapped_phase"] - (b["ionosphere_phase"] if ionosphere else 0)
+            ok = (b["connected_components"] > 0) & (b["coherence"] > min_coherence)
+            toward = np.where(ok, -100 * lam / (4 * np.pi) * phi, np.nan)
+            fields = {"toward_cm": warp(toward), "e": warp(b["losUnitVectorX"]), "n": warp(b["losUnitVectorY"]),
+                      "coherence": warp(b["coherence"]), "incidence": warp(b["incidenceAngle"])}
+        fill = np.isnan(out["toward_cm"]) & np.isfinite(fields["toward_cm"])
+        if np.isfinite(out["toward_cm"]).any() and fill.any():
+            # mosaic: shift the new granule onto the previous one over their overlap (unwrapped phase is relative)
+            ov = np.isfinite(out["toward_cm"]) & np.isfinite(fields["toward_cm"])
+            if ov.sum() > 1000:
+                fields["toward_cm"] -= np.nanmedian(fields["toward_cm"][ov] - out["toward_cm"][ov])
+        for k, v in fields.items():
+            sel = np.isnan(out[k]) & np.isfinite(v)
+            out[k][sel] = v[sel]
+    out["u"] = np.sqrt(np.clip(1 - out["e"] ** 2 - out["n"] ** 2, 0, 1)).astype(np.float32)
+    out["meta"] = meta
+    return out
+
+
+def nisar_gunw_prediction(res: PairResult, heading_deg: float, layers=tuple(NISAR_LAYERS), ionosphere: bool = True) -> dict:
+    """Predict the Sentinel-1 ascending LOS from the NISAR GUNW products.
+
+    * Where an ascending and the descending NISAR layer overlap, east and up are solved per pixel (north ≈ 0 for this
+      E-W strike-slip rupture): [e_asc u_asc; e_desc u_desc]·[dE dU]ᵀ = [d_asc d_desc]ᵀ.
+    * Elsewhere a single layer is converted with the E-W assumption, dE = d / e (true per-pixel e from the product).
+    Each NISAR layer is relative (arbitrary constant), so every layer and the Sentinel-1 field are compared after
+    referencing to a zone they share (see ``relative_levels``).
+    """
+    s_vec = los_unit_vector(heading_deg, res.grid.data["incidence"], "right")
+    lay = {k: nisar_gunw_on_grid(k, res, ionosphere=ionosphere) for k in layers}
+    single = {k: s_vec[0] * v["toward_cm"] / v["e"] for k, v in lay.items()}
+    return {"layers": lay, "single": single, "s1_vector": s_vec}
+
+
+def relative_levels(fields: dict, res: PairResult, ref_zone: str, zones=None, mask=None) -> pd.DataFrame:
+    """Median of each field in each zone minus its median in ``ref_zone`` (relative fields compared like-for-like)."""
+    zones = zones or cfg.ZONES
+    rows = {}
+    for name, f in fields.items():
+        base = res.grid.mask_box(*cfg.ZONES[ref_zone]) & np.isfinite(f) & (mask if mask is not None else True)
+        if base.sum() < 100:
+            continue
+        r0 = float(np.median(f[base]))
+        rows[name] = {}
+        for z, box in zones.items():
+            m = res.grid.mask_box(*box) & np.isfinite(f) & (mask if mask is not None else True)
+            rows[name][z] = float(np.median(f[m]) - r0) if m.sum() >= 100 else np.nan
+    return pd.DataFrame(rows)
+
+
+def nisar_decomposition(gunw: dict, res: PairResult, asc: str, desc: str, ref_zone: str) -> np.ndarray:
+    """Sentinel-1 LOS predicted from an ascending + descending NISAR pair via a per-pixel east/up solution (dN ≈ 0).
+
+    Both layers are first referenced to ``ref_zone`` (each GUNW has its own arbitrary constant). Where only one
+    geometry exists the result is NaN. Returns the predicted Sentinel-1 LOS (cm, + toward Sentinel-1).
+    """
+    la, ld = gunw["layers"][asc], gunw["layers"][desc]
+    box = res.grid.mask_box(*cfg.ZONES[ref_zone])
+    ta = la["toward_cm"] - np.nanmedian(la["toward_cm"][box])
+    td = ld["toward_cm"] - np.nanmedian(ld["toward_cm"][box])
+    det = la["e"] * ld["u"] - ld["e"] * la["u"]
+    d_east = (ta * ld["u"] - td * la["u"]) / det
+    d_up = (la["e"] * td - ld["e"] * ta) / det
+    s = gunw["s1_vector"]
+    return (s[0] * d_east + s[2] * d_up).astype(np.float32), d_east, d_up

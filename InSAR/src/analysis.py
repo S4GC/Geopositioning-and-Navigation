@@ -105,7 +105,7 @@ def zonal_statistics(res: PairResult, zones: dict = cfg.ZONES, threshold: float 
     return pd.DataFrame(rows).set_index("Zone").round(2)
 
 
-def threshold_sensitivity(res: PairResult, thresholds=(0.3, 0.4, 0.5, 0.6), zones=("Catia La Mar - La Guaira (AOI)", "Caracas valley", "Puerto Cabello - Moron coast")) -> pd.DataFrame:
+def threshold_sensitivity(res: PairResult, thresholds=(0.3, 0.4, 0.5, 0.6), zones=("Catia La Mar", "Maiquetia airport", "La Guaira", "Caracas valley", "Puerto Cabello - Moron coast")) -> pd.DataFrame:
     rows = []
     for t in thresholds:
         tmp = PairResult(res.name, res.grid, res.coherence, res.phase, res.unwrapped)

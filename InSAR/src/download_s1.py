@@ -411,14 +411,10 @@ def download(product: dict, source: str = "cdse", all_polarisations: bool = Fals
         if not creds:
             raise RuntimeError("Set EARTHDATA_USERNAME and EARTHDATA_PASSWORD (environment or InSAR/.env).")
 
-        class _EarthdataSession(requests.Session):  # keep credentials across the URS redirect
-            def rebuild_auth(self, prepared, response):
-                return
+        from .earthdata import EarthdataSession   # credentials go to Earthdata Login only, never to the S3 host
 
         def attempt():
-            s = _EarthdataSession()
-            s.auth = creds
-            _stream(s, product["url"], target)
+            _stream(EarthdataSession(creds), product["url"], target)
         _with_retries(attempt, target)
     if product.get("md5"):
         got = _md5(target)

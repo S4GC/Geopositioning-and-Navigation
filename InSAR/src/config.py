@@ -120,6 +120,28 @@ EVENT = {
     "fault": "San Sebastian - Moron right-lateral strike-slip fault system",
 }
 
+# Official USGS ComCat event ids (reviewed origins; the coordinates are always read from ComCat, see
+# ``validation.usgs_events``). The early automatic location below is kept only to label superseded markers, e.g. on
+# the NASA Earth Observatory map; it is never used as an epicentre in this analysis.
+USGS_EVENT_IDS = {"foreshock": "us6000t7zc", "mainshock": "us6000t7zp"}
+EARLY_AUTOMATIC_MAINSHOCK = {"lat": 10.4351, "lon": -68.4716, "note": "early automatic location (superseded)"}
+
+# Earthquake markers on every map (read by ``plotting.decorate``; the notebook sets it in its first cell):
+# * True  -> draw ONLY the two earthquake positions shown on the NASA Earth Observatory map ("Mainshock 7.5" and
+#            "Foreshock 7.2" bullseyes), labelled as NASA-map positions. The reviewed USGS epicentres, the M5.0
+#            aftershock and superseded markers are not drawn.
+# * False -> draw the reviewed USGS ComCat epicentres (plus superseded markers where a figure asks for them).
+USE_NASA_MAP_EPICENTERS = True
+
+# Approximate positions of the two bullseyes on the NASA EO map (not instrumental epicentres). The mainshock marker is
+# the superseded early automatic location. The foreshock position keeps the bullseye spacing measured on the map
+# image (12.7 km S and 6.1 km W of the mainshock marker; georeferenced on the San Felipe, Morón, Valencia and Maracay
+# town squares). The map's own drawing accuracy is ~5-10 km.
+NASA_MAP_EPICENTERS = {
+    "nasa_map_mainshock": {"Label": "Mw 7.5 (NASA map position)", "Magnitude": 7.5, "lat": 10.4351, "lon": -68.4716},
+    "nasa_map_foreshock": {"Label": "Mw 7.2 (NASA map position)", "Magnitude": 7.2, "lat": 10.35, "lon": -68.52},
+}
+
 # Display labels (lon, lat). Approximate town centres.
 PLACES = {
     "Catia La Mar": (-67.030, 10.600),
@@ -139,8 +161,14 @@ PLACES = {
 LABEL_OFFSETS = {"Catia La Mar": (-62, 5), "Maiquetia airport": (-28, -13), "La Guaira": (4, 5)}
 
 # Analysis zones: (lat_min, lat_max, lon_min, lon_max)
+# The group AOI (Catia La Mar - Maiquetia - La Guaira) straddles the onshore end of the Mw 7.5 rupture, so it is split
+# into three zones that are always reported separately: Catia La Mar (west, where the rupture comes onshore),
+# the Maiquetia airport platform, and La Guaira (Maiquetia town to La Guaira port, east).
+AOI_ZONES = ("Catia La Mar", "Maiquetia airport", "La Guaira")
 ZONES = {
-    "Catia La Mar - La Guaira (AOI)": (10.575, 10.620, -67.090, -66.890),
+    "Catia La Mar": (10.575, 10.620, -67.090, -67.005),
+    "Maiquetia airport": (10.585, 10.615, -67.005, -66.965),
+    "La Guaira": (10.575, 10.620, -66.965, -66.890),
     "Caracas valley": (10.460, 10.520, -66.960, -66.820),
     "Los Teques - Altos Mirandinos": (10.320, 10.380, -67.080, -66.990),
     "Maracay - Lake Valencia (south)": (10.200, 10.290, -67.650, -67.450),
