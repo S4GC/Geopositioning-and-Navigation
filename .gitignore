@@ -23,3 +23,6 @@ InSAR/proceso/**
 InSAR/*.zip
 InSAR/.env
 *.img
+
+# IA: clave de GroqCloud para agentes_geoespaciales.ipynb (solo pruebas)
+**/.pruebas

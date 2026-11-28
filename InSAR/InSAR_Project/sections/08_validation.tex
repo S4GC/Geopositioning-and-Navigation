@@ -1,0 +1,97 @@
+\section{Independent Validation}\label{sec:validation}
+
+Seismic catalogues (Table~\ref{tab:events}) give context but do not measure surface displacement. A quantitative comparison must respect the observation geometry. An east--west or horizontal displacement $(u_E,u_N)$ can be compared with the LOS field of this study only after projection with~\eqref{eq:losproj}, using the Sentinel-1 incidence angle and heading of each pixel and an explicit assumption on $u_U$. Conversely, a single LOS field cannot be converted into an east--west component without assuming $u_N=u_U=0$~\cite{wright2004toward}. NISAR acquires with a left-looking geometry, so for the same east--west motion its ascending LOS signal has the opposite sign to that of right-looking Sentinel-1. For comparison, both datasets must also be referenced to the same area $\mathcal{R}$ and harmonised in sign convention. Finally, the comparison must account for the different time intervals, which include different amounts of post-seismic deformation. Table~\ref{tab:validation} summarises the checks described below.
+
+\subsection{GNSS at Caracas}
+
+The only absolute displacements available are the coseismic offsets of two GNSS stations in Caracas, published by SIGGMA and IAG~\cite{siggma2026preliminary,iag2026geodesy}. CCS1 moved by $(u_E,u_N,u_U)=(-46.3,-0.7,+3.0)\,$cm and INTU by $(-44.6,+6.2,+0.6)\,$cm, from PPP solutions of 21--23 versus 25--27 June. The station coordinates are not published, so the city centre and the university campus were used with a \SI{3}{km} sampling radius. With $\theta=\ang{42.2}$ and $\alpha_h=\ang{348.5}$,~\eqref{eq:losproj} gives $\hat{\vect{s}}=(-0.658,-0.134,0.741)$. The offsets project to $d_{\los}=+\SI{32.8}{cm}$ (CCS1) and $+\SI{29.0}{cm}$ (INTU) towards the satellite, about 93\,\% of it from the westward motion.
+
+The B--C medians around the stations are $+\SI{22.7}{cm}$ and $+\SI{21.2}{cm}$, which is 10.1 and \SI{7.8}{cm} less. Their P10--P90 range is about $\pm\SI{5}{cm}$, so the deficit is systematic. Taken alone, it could be explained by a westward coseismic motion of the reference area $\mathcal{R}$ of about 12--\SI{15}{cm}. However, the deficit equals three fringes, and A--D differs from B--C by exactly three fringes at Caracas (Table~\ref{tab:closure}). A--D gives $+\SI{31.8}{cm}$ and $+\SI{30.5}{cm}$, within $-1.0$ and $+\SI{1.5}{cm}$ of GNSS. The simpler explanation is that the B--C unwrapping dropped three fringes between Valencia and Caracas. A--D spans seven post-seismic days, but C--D shows no fault-shaped post-seismic signal above the noise floor, so this agreement is not an artefact of afterslip.
+
+\subsection{NASA Earth Observatory Map and Literature Values}
+
+Fig.~\ref{fig:nasamap} compares the NASA map with the B--C field converted to implied westward motion, using the same palette orientation and limits. Both show the same structure:
+\begin{itemize}
+\item a westward-moving southern block along the coast from Mor\'on to La Guaira, strongest around the airport and La Guaira;
+\item eastward motion in the Tucacas--Golfo Triste lowlands north-west of Mor\'on;
+\item little motion around Valencia and Lake Valencia.
+\end{itemize}
+NASA's inset shows a small eastward (red) patch where the rupture reaches the coast at Catia La Mar. Our Catia La Mar zone has the lowest AOI values, consistent with a zone that straddles the rupture end.
+
+Under the east--west assumption, B--C implies \SI{15.5}{cm}, \SI{38.8}{cm} and \SI{55.7}{cm} of westward motion at Catia La Mar, the airport and La Guaira. A--D implies 58.8, 79.6 and \SI{92.3}{cm}. NASA quotes ``up to \SI{60}{cm} westward''. Its map, however, is deramped and relative, and its scale saturates at $\pm\SI{50}{cm}$, so absolute levels cannot be compared at the decimetre level. In the north-west, A--D shows westward motion where NASA and B--C show eastward motion, which confirms that the integer level of that block differs between the pairs (Section~\ref{sec:results:closure}).
+
+ESA's preliminary ``$\approx\SI{30}{cm}$'' in LOS for the same Sentinel-1 dates~\cite{esa2026s1venezuela} matches our 99.5th percentile of \SI{38.4}{cm} in order of magnitude. The SIGGMA preprint quotes ascending HyP3 values of ``$\approx\SI{-0.51}{m}$ in La Guaira'', with negative meaning away from the sensor, and \SI{-0.23}{m} descending~\cite{siggma2026preliminary}. With a right-looking ascending geometry, the westward motion confirmed by its own GNSS must be \emph{towards} the sensor, so the quoted sign is inconsistent. Its magnitude lies between our B--C (\SI{36.6}{cm}) and A--D (\SI{60.7}{cm}) La Guaira medians. Because its reference point is not stated, it cannot decide between them.
+
+\subsection{NISAR LOS Layers (NASA GIS ImageServer)}
+
+The NASA GIS portal distributes three NISAR LOS layers, positive away from the satellite~\cite{nasagis2026nisar}: ascending tracks 162 (13--25 June) and 61 (18--30 June) and descending track 54 (17--29 June). Each was projected onto the Sentinel-1 LOS assuming $u_N=u_U=0$ and compared with B--C after removing an offset. The raw descending layer correlates negatively ($r=-0.65$), as expected for a left-looking descending radar; after projection all correlations are positive (0.67--0.78). D54 reproduces the B--C amplitude in the west (ratio 1.00, robust residual \SI{3.2}{cm}). A61 has 2.3 times the B--C amplitude in the east: a first sign that B--C underestimates the eastern near field. These deramped renderings, however, cannot test absolute levels.
+
+\subsection{NISAR L2 GUNW Products from NASA Earthdata}
+
+\emph{Data Access.} Over the processing region, for June to mid-July 2026, NASA's Common Metadata Repository~\cite{cmr2026} lists 30 provisional NISAR L2 GUNW granules~\cite{nisar2026gunw}, of which six span the doublet. It also lists 20 Urgent-Response granules and five ARIA Sentinel-1 GUNW granules on other tracks, none of which spans the event (the only ARIA pair starting on 24 June begins at 22:49~UTC, after the mainshock), and no validated NISAR or OPERA displacement products.
+Access was authenticated with an Earthdata Login account; credentials were sent only to the login server. Rather than download about \SI{2.2}{GB} per product, the HDF5 files were read through HTTP range requests, fetching about \SI{0.26}{GB} per product. The datasets read were the unwrapped phase, coherence, connected components, the split-spectrum ionospheric phase screen and the line-of-sight unit-vector cube, for the three pairs of the ImageServer layers. All are HH, product version 1.0.11, with $\lambda=\SI{24.2}{cm}$ and median incidence angles of \ang{37.8} (A162), \ang{46.0} (A61) and \ang{45.4} (D54).
+
+\emph{Processing.} The sign convention was fixed empirically: the ionosphere-corrected GUNW phase reproduces the A61 ImageServer layer with $r=0.996$ and $d_{\mathrm{away}}=\lambda(\phi-\phi_{\mathrm{iono}})/(4\pi)$. Pixels of connected component~0 were masked. Each layer was projected onto the Sentinel-1 LOS with its true per-pixel unit vector. Where the ascending A162 and the descending D54 overlap, $u_E$ and $u_U$ were solved per pixel with $u_N=0$.
+
+\emph{Long Baselines Are Not Robust.} Unlike the web layers, these products are not deramped. At L-band near the equator, however, the ionosphere is a major long-wavelength term. Applying or omitting its correction changes the NISAR levels between Valencia and the coast by up to about \SI{15}{cm}. Only level differences over short distances are robust. The A162 and A61 frames do not overlap enough to tie Caracas to Valencia, so that level rests on GNSS.
+
+\emph{East: Across El \'Avila, Relative to Caracas} (Figs.~\ref{fig:zones}(b), \ref{fig:nisareast}). NISAR A61 gives the following levels, the range spanning the values with and without ionospheric correction:
+\begin{itemize}
+\item Catia La Mar $+\SI{10.7}{cm}$ (A--D: $+9.0$; B--C: $-10.6$);
+\item the airport $+24.0$ to $+\SI{26.4}{cm}$ (A--D: $+22.8$; B--C: $+4.8$);
+\item La Guaira $+36.9$ to $+\SI{42.3}{cm}$ (A--D: $+31.5$; B--C: $+16.0$).
+\end{itemize}
+A--D therefore agrees with NISAR within 2--\SI{4}{cm} at Catia La Mar and the airport, whereas B--C is about \SI{20}{cm}, roughly seven fringes, too low. At La Guaira both pairs lie below NISAR, A--D by 5--\SI{11}{cm}. Los Teques, on the same side of the range as Caracas, agrees in all three fields ($-7.8$ to $-\SI{16.6}{cm}$).
+
+The profiles show why. L-band remains coherent on the forested north face of El \'Avila, so the NISAR unwrapping links Caracas and the coast continuously. Along T1 and T2 it rises smoothly to the shoreline, A--D follows it, and B--C drops by whole fringes where its coherence vanishes. Near the coast at Catia La Mar, T1 also shows NISAR turning sharply negative, i.e. eastward: this is the rupture reaching the shore.
+
+\emph{West: Relative to Valencia} (Fig.~\ref{fig:zones}(c)).
+\begin{itemize}
+\item \emph{Puerto Cabello--Mor\'on.} The ascending, descending and combined east/up NISAR solutions all give $+14.4$ to $+\SI{15.7}{cm}$. That lies between B--C ($+3.2$) and A--D ($+25.6$): neither Sentinel-1 pair has the correct integer level there. B--C is about four fringes too low and A--D about four too high. The decomposition gives $u_E=-28$ to $-\SI{32}{cm}$ and $u_U=-4$ to $+\SI{1}{cm}$, which supports the east--west assumption.
+\item \emph{Henri Pittier.} NISAR ($+20$ to $+\SI{27}{cm}$) favours A--D ($+22.5$).
+\item \emph{Maracay.} The two Sentinel-1 pairs agree ($+10.6$, $+10.8$), whereas NISAR gives $+1$ to $+\SI{6}{cm}$ depending on the ionospheric correction. This illustrates the long-wavelength uncertainty of the L-band products.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{insar/fig_nisar_east.pdf}
+\caption{East Sector Across El \'Avila, Relative to the Caracas-Valley Median. (a) Sentinel-1 B--C. (b) Sentinel-1 A--D. (c) NISAR GUNW A61 (18--30 June) projected onto the Sentinel-1 LOS with its per-pixel unit vector, ionosphere corrected. (d)--(e) Median profiles along T1 (Catia La Mar/airport) and T2 (La Guaira/Caracas), south to north. NISAR stays coherent on the north face of the range; A--D follows it to the coast, whereas B--C loses whole fringes.}
+\label{fig:nisareast}
+\end{figure}
+
+\subsection{Verification Against the Interactive SNAP Run}
+
+The interactive IW1 and IW2 products of the group (VV and VH) were resampled onto the scripted grid. Each was aligned by its median offset and compared over common reliable pixels: about \num{0.99e6} in IW1 and \num{0.52e6} in IW2.
+\begin{itemize}
+\item \emph{IW2}, which contains the Maracay--Choron\'i--Catia La Mar sector: $r=0.81$ (VV) and 0.72 (VH), with robust scatters of 4.2 and \SI{3.7}{cm}. About half the pixels agree within one fringe.
+\item \emph{IW1}: $r=0.63$ (VV) and 0.69 (VH), with a scatter of about \SI{9}{cm}.
+\end{itemize}
+The IW1 difference is again an integer-fringe offset of the northern block across the decorrelated Mor\'on fault zone. With the rejected $4\times4$-tile solution, IW1 agreed at $r=0.91$, which shows how path-dependent the level of that block is. The southern-block values, including Caracas and the AOI zones, are consistent between the two independently executed processings. Both are B--C, however, so they share the coastal-range ambiguity.
+
+\begin{table}[!t]
+\caption{Summary of the Independent Checks (Sentinel-1 LOS, cm, Positive Towards the Satellite)}
+\label{tab:validation}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\columnwidth}rrr@{}}
+\toprule
+Check & Independent & B--C & A--D \\
+\midrule
+GNSS CCS1 $\to$ LOS (Abs.\ vs $\mathcal{R}$) & 32.8 & 22.7 & 31.8 \\
+GNSS INTU $\to$ LOS (Abs.\ vs $\mathcal{R}$) & 29.0 & 21.2 & 30.5 \\
+NISAR A61: Catia La Mar $-$ Caracas & 10.7 & $-10.6$ & 9.0 \\
+NISAR A61: Airport $-$ Caracas & 24.0--26.4 & 4.8 & 22.8 \\
+NISAR A61: La Guaira $-$ Caracas & 36.9--42.3 & 16.0 & 31.5 \\
+NISAR A61: Los Teques $-$ Caracas & $-7.8$ to $-11.5$ & $-13.2$ & $-16.6$ \\
+NISAR E/U: Puerto Cabello $-$ Valencia & 14.4--15.7 & 3.2 & 25.6 \\
+NISAR E/U: Henri Pittier $-$ Valencia & 20.0--26.7 & 4.5 & 22.5 \\
+NISAR E/U: Maracay $-$ Valencia & 0.9--5.9 & 10.6 & 10.8 \\
+ESA, Peak LOS (Same Dates as B--C) & $\approx30$ & 38.4$^{a}$ & -- \\
+HyP3 Asc., La Guaira (Magnitude) & $\approx51$ & 36.6 & 60.7 \\
+NASA EO, Peak Westward Motion & $\le60$ & 55.7$^{b}$ & 92.3$^{b}$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{\columnwidth}{\scriptsize Ranges: NISAR with and without ionospheric correction. $^{a}$99.5th percentile. $^{b}$Implied westward motion at La Guaira, $-d_{\los}/e_E$.}
+\end{table}

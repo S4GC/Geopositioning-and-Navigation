@@ -1,0 +1,119 @@
+\section{Differential Interferometric Processing Methodology}\label{sec:method}
+
+\subsection{Workflow Overview}
+
+The pair was processed in ESA SNAP~\cite{esa2026snap} with SNAPHU for phase unwrapping, following the twelve-stage workflow of the course material~\cite{ortega2026course} (Fig.~\ref{fig:workflow}). The workflow was executed twice.
+\begin{itemize}
+\item \emph{Interactive Run.} The SNAP Desktop run of the group processed IW1 and IW2 as two separate graphs. Each graph carried both polarisations (VV and VH) from TOPS Split onwards. S-1 TOPS Merge was not applied, so each subswath was unwrapped, converted and geocoded as an independent product. This was established from the processing history stored in the \texttt{.dim} metadata of the stage-12 products.
+\item \emph{Scripted Run.} A command-line run with SNAP's Graph Processing Tool (\texttt{gpt}) and SNAPHU reproduces the same stages for the VV channel. It merges the three subswaths after stage~6 (S-1 TOPS Merge), so that the whole scene is unwrapped as one network with a single integration constant. It applies the chain identically to the four pairs of Table~\ref{tab:pairs}.
+\end{itemize}
+The interactive products document the processing qualitatively and serve as an independent check in Section~\ref{sec:validation}. The scripted products are used for all measurements. Table~\ref{tab:params} collects the parameters of both runs. The subsections below state what each stage computes, why it is needed and which assumptions it introduces. The physical relations are those of Section~\ref{sec:foundations}.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/schematics/workflow}}
+\caption{Twelve-Stage DInSAR Workflow Applied to the Sentinel-1A/1D Pair. Solid boxes are processing stages (SNAP operators; SNAPHU for stage~10), dashed boxes external inputs, italic labels intermediate products. In the interactive run, stages 2--12 are executed separately for IW1 and IW2 (VV and VH). In the scripted run, the three subswaths are merged after stage~6 (VV), and the same chain is applied to the pairs A--D, A--B and C--D.}
+\label{fig:workflow}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Processing Parameters per Stage}
+\label{tab:params}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{0.05\columnwidth}>{\raggedright\arraybackslash}p{0.26\columnwidth}>{\raggedright\arraybackslash}p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}@{}}
+\toprule
+\# & Parameter & Interactive Run & Scripted Run \\
+\midrule
+-- & Software & SNAP Desktop$^{a}$; SNAPHU & SNAP 14.0.0 (\texttt{gpt}); SNAPHU 2.0.4 \\
+2 & Subswaths; Pol.; Bursts & IW1, IW2 (Separate); VV+VH; All & IW1--IW3; VV; 1--5, 1--3, 1--2 \\
+3 & Orbit Type & Sentinel Precise (POEORB) & Sentinel Precise (POEORB) \\
+4 & DEM; Resampling; ESD & SRTM 1Sec; Bilinear; Periodogram, $\gamma_{\min}=0.3$ & SRTM 1Sec; Bicubic DEM, 5-Point Bisinc Image; Periodogram, $\gamma_{\min}=0.3$ \\
+5 & Flat Earth; Coherence Window & Removed; $10\times3$ (Rg $\times$ Az) & Removed; $10\times3$ \\
+6$^{+}$ & TOPS Merge & No & Yes (IW1--IW3) \\
+7 & DEM & SRTM 1Sec HGT & SRTM 1Sec HGT \\
+8 & Looks (Rg $\times$ Az) & IW1: $3\times1$; IW2: $8\times2$ & $8\times2$ ($\approx\SI{30}{m}\times\SI{28}{m}$) \\
+9 & Goldstein $\alpha$; FFT; Window & 1.0; 64; 3 & 1.0; 64; 3 \\
+10 & SNAPHU Cost; Init.; Tiles & Not Recorded$^{b}$; Tiled & DEFO; MCF; $1\times1$, \texttt{CORRFILE} Set \\
+11 & Sign; Units & $d_{\los}=-\frac{\lambda}{4\pi}\Delta\phi_u$ (+ Towards Sat.); m & Same (Verified); m \\
+12 & DEM; CRS; Spacing & SRTM 1Sec; EPSG:4326; \ang{;;0.97} (\SI{30}{m}) & SRTM 1Sec; EPSG:4326; \ang{;;0.97} (\SI{30}{m}) \\
+-- & Reference Area $\mathcal{R}$ & None (per Subswath) & Valencia, Median of $\gamma>0.4$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{\columnwidth}{\scriptsize $^{a}$Version not stored in the products. $^{b}$SNAPHU runs outside SNAP; its configuration is not written to the product history. Interactive-run values read from the \texttt{.dim} processing history.}
+\end{table}
+
+\subsection{Pair Preparation (Stages 1--4)}
+
+\emph{Stage 1 -- Product Inspection and Pair Verification.} The metadata of both products (Table~\ref{tab:metadata}) were compared to confirm the same relative orbit, pass direction, acquisition mode, polarisations and common coverage, and to obtain the temporal baseline. This stage is a selection step and produces no image. Its central assumption, compatibility of the cross-satellite pair, is examined in Section~\ref{sec:data}.
+
+\emph{Stage 2 -- S-1 TOPS Split.} Each product contains three subswaths, each made of bursts. The split operator extracts one subswath, one polarisation and a range of bursts. This reduces the data volume and defines the four branches. The output keeps the burst structure and the complex samples, together with the dark lines at the burst boundaries visible in the documentary intensity images.
+
+\emph{Stage 3 -- Apply Orbit File.} The orbit state vectors annotated in the products are replaced by more accurate orbit solutions. Satellite positions $\vect{S}(\eta)$ and velocities $\vect{V}(\eta)$ enter the coregistration, the flat-Earth and topographic phase simulation and the geolocation. Residual orbit errors produce long-wavelength phase ramps---$\Delta\phi_{\mathrm{orb}}$ in~\eqref{eq:decomp}.
+
+\emph{Stage 4 -- Back-Geocoding and Enhanced Spectral Diversity (ESD).} Coregistration resamples the secondary image onto the reference grid so that corresponding pixels image the same ground. Geometric coregistration first maps each reference pixel to the ground through the range--Doppler relations of Section~\ref{sec:geoloc} and the DEM. It then projects that ground point into the secondary acquisition geometry and interpolates the secondary complex samples there. In TOPS data, a residual azimuth misregistration $\Delta\eta$ produces a phase ramp within each burst and a phase jump between consecutive bursts. This happens because the Doppler centroid varies along the burst~\cite{yague2016interferometric}. ESD estimates $\Delta\eta$ from the double-difference interferometric phase in the burst-overlap regions, where the same ground is seen with Doppler centroids that differ by $\Delta f_{\mathrm{ovl}}$:
+\begin{equation}
+\Delta\phi_{\mathrm{ovl}}=2\pi\,\Delta f_{\mathrm{ovl}}\,\Delta\eta .
+\label{eq:esd}
+\end{equation}
+The estimated shift is then removed. The accuracy required is of the order of one thousandth of an azimuth pixel~\cite{yague2016interferometric}. For a cross-satellite pair, this stage also absorbs any small timing differences between the two instruments.
+
+\subsection{Interferogram Generation (Stages 5--7)}
+
+\emph{Stage 5 -- Interferogram Formation.} The complex interferogram $z_1z_2^{*}$ is computed pixel by pixel. Its phase follows~\eqref{eq:ifg}, with the S1A acquisition as reference. The flat-Earth phase predicted from the orbits and the ellipsoid is subtracted, and the coherence~\eqref{eq:coh} is estimated in a moving window. At this stage the image still consists of bursts.
+
+\emph{Stage 6 -- S-1 TOPS Deburst.} The bursts of each subswath are joined into a continuous image by retaining, in each overlap, the valid lines of one burst. Correct joining depends on the ESD correction of stage~4: a residual misregistration would appear as phase discontinuities at the burst boundaries.
+
+\emph{Stage 7 -- Topographic Phase Removal.} The topographic term of~\eqref{eq:topo} is simulated from the DEM and the orbit geometry and subtracted, which leaves the differential phase. A DEM height error $\delta h$ leaves a residual that maps into an apparent displacement $\delta d=B_\perp\,\delta h/(R\sin\theta)$. This residual grows with $B_\perp$ and does not depend on the temporal baseline~\cite{hanssen2001radar}.
+
+\subsection{Noise Reduction and Unwrapping (Stages 8--10)}
+
+\emph{Stage 8 -- Multilooking.} Complex averaging over $L_r\times L_a$ pixels reduces phase noise and makes the ground pixel approximately square, at the cost of spatial resolution. Averaging assumes that the phase is nearly constant within the averaging cell. Steep coseismic phase gradients violate this assumption and can reduce coherence near the rupture.
+
+\emph{Stage 9 -- Goldstein Phase Filtering.} The interferogram is divided into overlapping patches whose spectra $Z(u,v)$ are weighted by their own magnitude, $H(u,v)=|Z(u,v)|^{\alpha}Z(u,v)$, with $0\le\alpha\le1$~\cite{goldstein1998radar}. The filter enhances the dominant local fringe pattern and reduces the number of phase residues before unwrapping. It cannot recover information where the coherence is low, and an excessive $\alpha$ can create artificially smooth fringes.
+
+\emph{Stage 10 -- Phase Unwrapping with SNAPHU.} The filtered phase and coherence are exported, unwrapped with SNAPHU~\cite{chen2001two} and imported back. SNAPHU returns a complete solution even over incoherent areas such as open water; in the documentary products these appear as rectangular patches that follow the processing tiles. The result is determined only up to an additive constant, which is fixed later by the displacement reference (Section~\ref{sec:geoloc}). Errors of an integer number of cycles occur where the unwrapping condition of Section~\ref{sec:foundations} is violated, for example across steep deformation gradients or decorrelated areas.
+
+\subsection{Displacement and Geocoding (Stages 11--12)}
+
+\emph{Stage 11 -- Phase to Displacement.} The unwrapped phase is converted to LOS displacement in metres with~\eqref{eq:phase2disp}. The sign convention of the operator was verified in two independent ways. First, a pixel-wise regression of the SNAP displacement band on the unwrapped phase of the B--C pair gives $d=\SI{-0.4405}{cm/rad}\cdot\Delta\phi_u$, against $-\lambda/(4\pi)=\SI{-0.4414}{cm/rad}$. Second, the westward GNSS motion at Caracas (Section~\ref{sec:validation}), which brings the ground towards the ascending, right-looking sensor, appears with a positive sign. SNAP therefore follows~\eqref{eq:phase2disp}: positive values are motion towards the satellite.
+
+\emph{Stage 12 -- Range-Doppler Terrain Correction.} The displacement map is transformed from radar geometry to a map grid with the orbit and the DEM, as detailed in Section~\ref{sec:geoloc}. The output grid is WGS~84 geographic (EPSG:4326) with a spacing of \ang{;;0.97} (\SI{2.6949e-4}{\degree}, \SI{30}{m} at the equator). Areas without DEM height, such as the sea, are masked in the output. In the scripted run, the coherence, the wrapped and unwrapped phase, the DEM height and the incidence angle are geocoded onto the same grid and exported as GeoTIFF files.
+
+\subsection{Scripted Extensions: Merge, Unwrapping Control and Referencing}
+
+Three choices of the scripted run go beyond the interactive workflow.
+\begin{itemize}
+\item \emph{Single Unwrapping Network.} The subswaths are merged after deburst, so the AOI, which straddles the IW2/IW3 boundary, is unwrapped without an artificial seam. SNAPHU (DEFO statistical cost, MCF initialisation~\cite{chen2001two}) is run on a single tile, with the coherence file explicitly set as \texttt{CORRFILE}; SNAP~14 leaves this entry empty. A first run with $4\times4$ tiles, about \SI{9}{min} instead of \SI{2.9}{h}, assigned the same number of cycles to only 23\,\% of the pixels. The remaining blocks were offset by 1--6 cycles along the tile seams, so the tiled solution was rejected.
+\item \emph{Re-Wrapping Check.} SNAPHU may only add integer multiples of $2\pi$ to the wrapped input phase. Re-wrapping each unwrapped field and comparing it with its input gives a maximum residual of \SIrange{1.7e-4}{3.0e-4}{rad} for the four pairs, with no pixel above \SI{e-3}{rad}. This proves that the integration is internally consistent. It cannot prove that the chosen integers are correct, which is tested in Section~\ref{sec:results}.
+\item \emph{Referencing and Masking.} Each field is referenced to the median of the reliable pixels ($\hat\gamma>0.4$) in the Valencia area $\mathcal{R}$ (Section~\ref{sec:geoloc}). Statistics are computed over reliable pixels only.
+\end{itemize}
+A complete run of the B--C pair takes about \SI{18}{min} of SNAP processing and \SI{2.9}{h} of SNAPHU on a 12-core laptop.
+
+\subsection{Documentary Intermediate and Final Products}
+
+Figs.~\ref{fig:docs_iw1} and~\ref{fig:docs_final} show the products of the main stages of the interactive run for the VV channel. The images are SNAP screen exports without colour bars. They document the processing chain qualitatively and are not used for any measurement. Before deburst---Fig.~\ref{fig:docs_iw1}(a)--(b)---the burst boundaries appear as horizontal lines. The open sea is incoherent and is masked after topographic phase removal---Fig.~\ref{fig:docs_iw1}(c). Over land, IW1 shows spatially organised fringes after filtering---Fig.~\ref{fig:docs_iw1}(e). The unwrapped products show the tile pattern over water described for stage~10. The VH products are reproduced in Appendix~\ref{app:vh}.
+
+\begin{figure*}[!t]
+\centering
+\subfloat[Stage 4: Intensity]{\includegraphics[height=2.7cm]{documentary/IW1/paso4_VV_intensidad.png}}\hfil
+\subfloat[Stage 5: Wrapped Phase]{\includegraphics[height=2.7cm]{documentary/IW1/paso5_VV_phase.png}}\hfil
+\subfloat[Stage 7: Differential Phase]{\includegraphics[height=2.7cm]{documentary/IW1/paso7_VV_phase.png}}\\
+\subfloat[Stage 8: Coherence]{\includegraphics[height=3.4cm]{documentary/IW1/paso8_VV_coherencia.png}}\hfil
+\subfloat[Stage 9: Filtered Phase]{\includegraphics[height=3.4cm]{documentary/IW1/paso9_VV_phase.png}}\hfil
+\subfloat[Stage 10: Unwrapped Phase]{\includegraphics[height=3.4cm]{documentary/IW1/paso10_VV_desenrollado.png}}
+\caption{Documentary Intermediate Products of the IW1--VV Branch in Radar Geometry. SNAP display; colour scales are qualitative and not used for measurement.}
+\label{fig:docs_iw1}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\subfloat[IW1, Stage 11]{\includegraphics[height=3.5cm]{documentary/IW1/paso11_VV_desplazamiento.png}}\hfil
+\subfloat[IW1, Stage 12]{\includegraphics[height=3.5cm]{documentary/IW1/paso12_VV_con_sistema_de_ref.png}}\hfil
+\subfloat[IW2, Stage 11]{\includegraphics[height=3.5cm]{documentary/IW2/paso11_VV_desplazamiento.png}}\hfil
+\subfloat[IW2, Stage 12]{\parbox[b][3.5cm][c]{0.30\textwidth}{\includegraphics[width=0.30\textwidth]{documentary/IW2/paso12_VV_con_sistema_de_ref.png}}}
+\caption{Documentary LOS Displacement Products of the VV Channel: (a), (c) radar geometry; (b), (d) after terrain correction (north up). SNAP display without colour bar; quantitative values are reported in Section~\ref{sec:results}.}
+\label{fig:docs_final}
+\end{figure*}

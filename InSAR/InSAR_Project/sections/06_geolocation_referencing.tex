@@ -1,0 +1,88 @@
+\section{Measurement Geolocation and Displacement Referencing}\label{sec:geoloc}
+
+\subsection{Range--Doppler Geolocation and Terrain Correction}
+
+A pixel $(i,j)$ of the processed image is identified by an azimuth (zero-Doppler) time $\eta_i=\eta_0+i\,\Delta\eta$ and a slant range $R_j=R_0+j\,\Delta R$. Both follow from the time annotation and the sampling intervals of the product. The ground position $\vect{P}$ of that pixel, in ECEF coordinates, is the point that satisfies three conditions simultaneously (Fig.~\ref{fig:rd})~\cite{curlander1991sar}:
+\begin{align}
+&\left|\vect{S}(\eta_i)-\vect{P}\right| = R_j, \label{eq:rd_range}\\
+&\vect{V}(\eta_i)\cdot\bigl(\vect{S}(\eta_i)-\vect{P}\bigr) = 0, \label{eq:rd_doppler}\\
+&\vect{P} = \vect{P}\bigl(\varphi,\lambda_g,h_{\mathrm{DEM}}(\varphi,\lambda_g)\bigr). \label{eq:rd_dem}
+\end{align}
+Equation~\eqref{eq:rd_range} places $\vect{P}$ on a sphere of radius $R_j$ centred on the antenna. Equation~\eqref{eq:rd_doppler} is the zero-Doppler condition for an Earth-fixed target, since Sentinel-1 SLC products are focused to zero Doppler. Equation~\eqref{eq:rd_dem} constrains $\vect{P}$ to the terrain surface through~\eqref{eq:geod2ecef}, with the DEM height converted to ellipsoidal height. The orbit $\vect{S}(\eta),\vect{V}(\eta)$ is interpolated from the precise state vectors (stage~3) and is expressed in an Earth-fixed frame. This frame links the result to the terrestrial reference frame. The POEORB files of the four images declare an Earth-fixed reference frame (\texttt{Ref\_Frame = EARTH\_FIXED}) and a UTC time reference. They do not state the ITRF realisation, which is fixed by the Copernicus precise-orbit service.
+
+The system is non-linear and is solved iteratively. Range--Doppler terrain correction applies the inverse mapping. For every node of the output map grid, it takes $(\varphi,\lambda_g)$ and $h_{\mathrm{DEM}}$, computes $\vect{P}$, finds by iteration the azimuth time $\eta$ that satisfies~\eqref{eq:rd_doppler}, evaluates $R$ from~\eqref{eq:rd_range}, and interpolates the radar image at $(\eta,R)$. The result is a georeferenced raster in the output CRS (Table~\ref{tab:crs}). Where the terrain slope towards the sensor exceeds the look angle, several ground points share the same range (layover); where it faces away steeply, no signal returns (shadow). Geocoding positions these areas on the map but does not recover the information lost in them. The geolocation accuracy depends on the orbit accuracy, on the timing annotation and on the DEM error, which displaces $\vect{P}$ horizontally along the range direction.
+
+\begin{figure}[!t]
+\centering
+\resizebox{0.95\columnwidth}{!}{\input{figures/schematics/range_doppler}}
+\caption{Range--Doppler Geolocation: the pixel position $\vect{P}$ is the intersection of the range sphere centred at the antenna position $\vect{S}(\eta)$, the zero-Doppler plane orthogonal to the velocity $\vect{V}(\eta)$ (pointing out of the page), and the terrain surface defined by the DEM.}
+\label{fig:rd}
+\end{figure}
+
+\subsection{Reference Framework}
+
+Four distinct references define the meaning of a displacement value (Table~\ref{tab:refs}).
+\begin{enumerate}
+\item The \emph{terrestrial reference frame} fixes the Earth-fixed coordinates of the orbits and therefore the geolocation of every pixel. The ellipsoid is WGS~84, and the orbits are given in an ITRF realisation~\cite{altamimi2023itrf2020}; at the decimetre level, WGS~84 and ITRF coordinates can be regarded as equivalent for the purpose of locating pixels.
+\item The \emph{coordinate reference system} is used to represent the result: radar coordinates during processing, the output CRS of terrain correction, and EPSG:3857 for visualisation (Section~\ref{sec:area:crs}). Changing the CRS changes coordinates, never displacement values.
+\item The \emph{spatial reference} is the point or area $\mathcal{R}$ whose displacement is set to zero. It is needed because unwrapped interferometric phase is determined only up to an additive constant.
+\item The \emph{temporal reference} is the pair of epochs $t_1$ (S1A, 2026-06-18 22:42:50 UTC) and $t_2$ (S1D, 2026-06-25 22:42:09 UTC). The displacement is the change between these two instants.
+\end{enumerate}
+
+\emph{Relative Displacement and Change of Reference.} Let $d(P)$ be the unwrapped LOS displacement at pixel $P$, which contains an unknown constant $c$. The displacement relative to the reference area $\mathcal{R}$, with $N_{\mathcal{R}}$ pixels, is
+\begin{equation}
+d_{\mathrm{rel}}(P;\mathcal{R}) = d(P) - \bar d_{\mathcal{R}},\qquad \bar d_{\mathcal{R}}=\frac{1}{N_{\mathcal{R}}}\sum_{Q\in\mathcal{R}} d(Q),
+\label{eq:dref}
+\end{equation}
+which eliminates $c$. Choosing another reference area $\mathcal{R}'$ gives
+\begin{equation}
+d_{\mathrm{rel}}(P;\mathcal{R}') = d_{\mathrm{rel}}(P;\mathcal{R}) - \bar d_{\mathrm{rel}}(\mathcal{R}';\mathcal{R}),
+\label{eq:dref_change}
+\end{equation}
+that is, the whole field is shifted by a constant. Spatial differences between pixels are unchanged, whereas every value read as ``displacement at a point'' changes. If $\mathcal{R}$ itself moved between $t_1$ and $t_2$, which is possible within the near field of an M~7.5 event, that motion is subtracted from every pixel and appears with opposite sign. An interferometric result is therefore a \emph{relative} displacement. It becomes an \emph{absolute} geodetic displacement only if the displacement of $\mathcal{R}$ is known independently in the same terrestrial frame, for example from GNSS.
+
+\begin{table}[!t]
+\caption{Reference Framework of the Displacement Product}
+\label{tab:refs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Reference & Definition in This Study \\
+\midrule
+Terrestrial Frame & ITRS via POEORB Orbits (\texttt{EARTH\_FIXED}; Realisation Not Stated in the File); WGS~84 Ellipsoid \\
+Coordinate System & Radar Geometry; Output EPSG:4326 at \ang{;;0.97}; EPSG:3857 for Visualisation Only \\
+Spatial Reference & Valencia Box, \ang{10.12}--\ang{10.22}N, \ang{68.08}--\ang{67.93}W ($\approx\SI{16}{km}\times\SI{11}{km}$); Median of the \num{100694} Pixels with $\hat\gamma>0.4$; One Constant for the Merged IW1--IW3 Field \\
+Temporal Reference & $t_1=$ 2026-06-18T22:42:50Z, $t_2=$ 2026-06-25T22:42:09Z \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because IW1 and IW2 were unwrapped as separate products, each subswath field carries its own constant, $d_{\mathrm{IW}k}(P)=d_{\mathrm{true}}(P)+c_k+\varepsilon(P)$ with $k=1,2$. Values from the two subswaths are comparable only after both are referenced to the same $\mathcal{R}$, or after $c_1-c_2$ has been estimated in their overlap. The scripted run avoids the problem by merging the subswaths before unwrapping, so a single constant applies to the whole scene and one reference area suffices. The interactive IW1 and IW2 products keep separate constants. In the comparison of Section~\ref{sec:validation}, each is aligned to the scripted product by its median offset over the common reliable pixels.
+
+The reference area $\mathcal{R}$ was chosen for its coherence (48\,\% of its pixels have $\hat\gamma>0.4$ over one week), its distance (about \SI{35}{km} south of the coastal rupture, on the same side of the fault system as the AOI) and its stability (a scatter of only \SI{1.0}{cm} after referencing B--C).
+It is not necessarily motionless: an $M_w$~7.5 strike-slip rupture can displace the ground tens of kilometres away. That is why every value in this paper is stated relative to $\mathcal{R}$, and why the GNSS comparison of Section~\ref{sec:validation} is needed.
+
+\subsection{Uncertainty and Mean LOS Displacement Rate}
+
+For distributed scatterers, the standard deviation of the interferometric phase after $L$ independent looks approaches, for large $L$, the Cram\'er--Rao bound~\cite{hanssen2001radar}
+\begin{equation}
+\sigma_{\phi}=\frac{1}{\sqrt{2L}}\frac{\sqrt{1-\gamma^2}}{\gamma},\qquad \sigma_{d}=\frac{\lambda}{4\pi}\,\sigma_{\phi},
+\label{eq:crb}
+\end{equation}
+which describes the decorrelation noise of a single pixel. The total uncertainty of $d_{\mathrm{rel}}$ also contains contributions that are spatially correlated and are not reduced by multilooking. These are differential atmospheric delay, which generally grows with distance from $\mathcal{R}$~\cite{hanssen2001radar}; the DEM residual of stage~7; orbit residuals; and unwrapping errors, which are integer multiples of $\lambda/2\approx\SI{2.8}{cm}$. For the referenced value,
+\begin{equation}
+\sigma^2_{\mathrm{rel}}(P)=\sigma^2_{d}(P)+\sigma^2_{\bar d_{\mathcal{R}}}-2\,C\bigl(P,\mathcal{R}\bigr),
+\label{eq:sigref}
+\end{equation}
+where $C$ is the covariance between the errors at $P$ and in $\mathcal{R}$. With only two epochs, the only rate that can be formed is the mean LOS displacement rate over the interval,
+\begin{equation}
+\bar v_{\los}=\frac{d_{\mathrm{rel}}}{B_t},\qquad \sigma_{\bar v}=\frac{\sigma_{\mathrm{rel}}}{B_t},
+\label{eq:rate}
+\end{equation}
+with $B_t=\SI{6.99953}{d}$. Because the signal is dominated by a coseismic step, $\bar v_{\los}$ is a normalisation of the displacement by the observation interval. It is not a deformation velocity and does not imply steady motion.
+
+\emph{Numerical Uncertainty.} With $L=8\times2=16$ looks,~\eqref{eq:crb} gives a decorrelation noise per pixel of $\sigma_d=\SI{0.25}{cm}$, \SI{0.18}{cm} and \SI{0.10}{cm} for $\hat\gamma=0.3$, 0.4 and 0.6. This term is an order of magnitude smaller than the spatially correlated terms of~\eqref{eq:sigref}, which cannot be computed from one pair. They were measured instead with the two null pairs of Section~\ref{sec:results}. Over reliable pixels, A--B and C--D scatter by $\sigma=\SI{4.6}{cm}$ and \SI{5.1}{cm}, or by \SI{3.2}{cm} and \SI{2.5}{cm} after a plane is removed. With \num{100694} pixels, the reference mean itself contributes $\sigma_{\bar d_{\mathcal{R}}}\ll\SI{0.1}{cm}$ of random error, but it inherits any motion of $\mathcal{R}$. The working uncertainty of a zone median relative to $\mathcal{R}$ is therefore about \SIrange{3}{5}{cm} over one week. To it must be added a possible error of an integer number of fringes ($k\lambda/2$, $k\in\mathbb{Z}$) wherever the unwrapping path crosses decorrelated terrain (Section~\ref{sec:results}). The corresponding uncertainty of $\bar v_{\los}$ for B--C is $\SI{4}{cm}/B_t\approx\SI{0.6}{cm/d}$.
+
+\emph{Quality and Exclusion Criteria.} A pixel is \emph{valid} if both its displacement and its coherence are defined. This excludes the sea and areas without DEM height, which terrain correction masks. A pixel is \emph{reliable} if, in addition, $\hat\gamma>0.4$. Layover, shadow, water bodies and dense vegetation are not masked separately: they are removed by the coherence threshold. Zone statistics use medians of reliable pixels and require at least 100 of them. Raising the threshold from 0.3 to 0.6 changes the AOI and Caracas medians by at most \SI{1.7}{cm} (Section~\ref{sec:results}).

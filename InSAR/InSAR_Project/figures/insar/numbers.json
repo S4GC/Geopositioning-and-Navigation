@@ -1,0 +1,1541 @@
+{
+ "heading_deg": 348.5199069377061,
+ "geometry": {
+  "BC": {
+   "IW1": {
+    "Perpendicular baseline B⊥ (m)": 99.47386169433594,
+    "Temporal baseline Δt (days)": 6.99952507019043,
+    "Height of ambiguity, SNAP (m)": 127.89093780517578,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 127.37721931726546,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 33.72481505811055,
+    "Mid-swath slant range R (km)": 822.9105625828321,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   },
+   "IW2": {
+    "Perpendicular baseline B⊥ (m)": 94.49610900878906,
+    "Temporal baseline Δt (days)": 6.99952507019043,
+    "Height of ambiguity, SNAP (m)": 162.45545959472656,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 162.0662627157624,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 39.18294185109101,
+    "Mid-swath slant range R (km)": 874.0432859902882,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   },
+   "IW3": {
+    "Perpendicular baseline B⊥ (m)": 91.4809341430664,
+    "Temporal baseline Δt (days)": 6.999525547027588,
+    "Height of ambiguity, SNAP (m)": 195.401123046875,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 195.1413976480661,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 43.87334994020238,
+    "Mid-swath slant range R (km)": 928.7740183572313,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   }
+  },
+  "AD": {
+   "IW1": {
+    "Perpendicular baseline B⊥ (m)": 1.8186895847320557,
+    "Temporal baseline Δt (days)": 17.999860763549805,
+    "Height of ambiguity, SNAP (m)": 6998.5419921875,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 6969.713178328773,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 33.73500812024812,
+    "Mid-swath slant range R (km)": 823.0186221992993,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   },
+   "IW2": {
+    "Perpendicular baseline B⊥ (m)": 2.096571683883667,
+    "Temporal baseline Δt (days)": 17.999860763549805,
+    "Height of ambiguity, SNAP (m)": 7323.25732421875,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 7305.237590506118,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 39.18499896826858,
+    "Mid-swath slant range R (km)": 874.0802939657553,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   },
+   "IW3": {
+    "Perpendicular baseline B⊥ (m)": 2.3354222774505615,
+    "Temporal baseline Δt (days)": 17.999860763549805,
+    "Height of ambiguity, SNAP (m)": 7653.64013671875,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 7643.175362203454,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 43.87013032230211,
+    "Mid-swath slant range R (km)": 928.7411394726984,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   }
+  },
+  "AB": {
+   "IW1": {
+    "Perpendicular baseline B⊥ (m)": 61.73051071166992,
+    "Temporal baseline Δt (days)": 5.000485420227051,
+    "Height of ambiguity, SNAP (m)": 206.10142517089844,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 205.34002748174237,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 33.73500812024812,
+    "Mid-swath slant range R (km)": 823.0186221992993,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   },
+   "IW2": {
+    "Perpendicular baseline B⊥ (m)": 61.09444808959961,
+    "Temporal baseline Δt (days)": 5.000485420227051,
+    "Height of ambiguity, SNAP (m)": 251.2877655029297,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 250.69306222122955,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 39.18499896826858,
+    "Mid-swath slant range R (km)": 874.0802939657553,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   },
+   "IW3": {
+    "Perpendicular baseline B⊥ (m)": 61.96966552734375,
+    "Temporal baseline Δt (days)": 5.000485420227051,
+    "Height of ambiguity, SNAP (m)": 288.46734619140625,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 288.04483386270635,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 43.87013032230211,
+    "Mid-swath slant range R (km)": 928.7411394726984,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   }
+  },
+  "CD": {
+   "IW1": {
+    "Perpendicular baseline B⊥ (m)": 41.218379974365234,
+    "Temporal baseline Δt (days)": 5.999850749969482,
+    "Height of ambiguity, SNAP (m)": 308.64398193359375,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 307.3792907738565,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 33.721671737831315,
+    "Mid-swath slant range R (km)": 822.9114623472992,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   },
+   "IW2": {
+    "Perpendicular baseline B⊥ (m)": 38.11824035644531,
+    "Temporal baseline Δt (days)": 5.999850749969482,
+    "Height of ambiguity, SNAP (m)": 402.7312927246094,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 401.74314671873094,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 39.18024389867939,
+    "Mid-swath slant range R (km)": 874.0430209737553,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   },
+   "IW3": {
+    "Perpendicular baseline B⊥ (m)": 35.35716247558594,
+    "Temporal baseline Δt (days)": 5.999850749969482,
+    "Height of ambiguity, SNAP (m)": 505.5373229980469,
+    "Height of ambiguity, λR·sinθ/(2B⊥) (m)": 504.87547824056634,
+    "Radar wavelength λ (cm)": 5.546576,
+    "Mean incidence angle θ (deg)": 43.8710420435446,
+    "Mid-swath slant range R (km)": 928.7737533406984,
+    "Range bandwidth (MHz)": 56.5,
+    "Slant-range resolution c/(2B) (m)": 2.6530306017699115,
+    "LOS displacement per fringe λ/2 (cm)": 2.773288
+   }
+  }
+ },
+ "calibration": {
+  "BC": {
+   "Reference zone": "Valencia",
+   "Latitude (deg N)": "10.120 to 10.220",
+   "Longitude (deg E)": "-68.080 to -67.930",
+   "Reliable pixels used": 100694,
+   "Median offset removed (cm)": -0.53,
+   "Residual spread in zone, std (cm)": 1.01
+  },
+  "AD": {
+   "Reference zone": "Valencia",
+   "Latitude (deg N)": "10.120 to 10.220",
+   "Longitude (deg E)": "-68.080 to -67.930",
+   "Reliable pixels used": 117684,
+   "Median offset removed (cm)": 7.39,
+   "Residual spread in zone, std (cm)": 3.24
+  },
+  "AB": {
+   "Reference zone": "Valencia",
+   "Latitude (deg N)": "10.120 to 10.220",
+   "Longitude (deg E)": "-68.080 to -67.930",
+   "Reliable pixels used": 100291,
+   "Median offset removed (cm)": -12.88,
+   "Residual spread in zone, std (cm)": 0.91
+  },
+  "CD": {
+   "Reference zone": "Valencia",
+   "Latitude (deg N)": "10.120 to 10.220",
+   "Longitude (deg E)": "-68.080 to -67.930",
+   "Reliable pixels used": 123113,
+   "Median offset removed (cm)": 3.89,
+   "Residual spread in zone, std (cm)": 1.86
+  }
+ },
+ "coherence": {
+  "BC": {
+   "Valid pixels": 10845347,
+   "Mean coherence": 0.296,
+   "Median coherence": 0.27,
+   "Pixels with γ > 0.3 (%)": 39.7,
+   "Pixels with γ > 0.4 (%)": 16.6,
+   "Pixels with γ > 0.6 (%)": 3.3
+  },
+  "AD": {
+   "Valid pixels": 10855886,
+   "Mean coherence": 0.311,
+   "Median coherence": 0.28,
+   "Pixels with γ > 0.3 (%)": 43.2,
+   "Pixels with γ > 0.4 (%)": 19.3,
+   "Pixels with γ > 0.6 (%)": 5.0
+  },
+  "AB": {
+   "Valid pixels": 10850110,
+   "Mean coherence": 0.303,
+   "Median coherence": 0.275,
+   "Pixels with γ > 0.3 (%)": 41.5,
+   "Pixels with γ > 0.4 (%)": 18.3,
+   "Pixels with γ > 0.6 (%)": 4.0
+  },
+  "CD": {
+   "Valid pixels": 10842418,
+   "Mean coherence": 0.324,
+   "Median coherence": 0.286,
+   "Pixels with γ > 0.3 (%)": 45.7,
+   "Pixels with γ > 0.4 (%)": 22.9,
+   "Pixels with γ > 0.6 (%)": 6.9
+  }
+ },
+ "zones": {
+  "BC": {
+   "Catia La Mar": {
+    "Valid pixels": 29090,
+    "Mean γ": 0.36,
+    "γ > 0.4 (%)": 33.6,
+    "Elevation median (m)": 74.0,
+    "LOS mean (cm)": 10.1899995803833,
+    "LOS median (cm)": 10.0600004196167,
+    "LOS std (cm)": 5.190000057220459,
+    "LOS min (cm)": -3.819999933242798,
+    "LOS max (cm)": 22.729999542236328,
+    "P5 (cm)": 1.5199999809265137,
+    "P95 (cm)": 18.639999389648438
+   },
+   "Maiquetia airport": {
+    "Valid pixels": 13659,
+    "Mean γ": 0.39,
+    "γ > 0.4 (%)": 40.0,
+    "Elevation median (m)": 57.0,
+    "LOS mean (cm)": 24.829999923706055,
+    "LOS median (cm)": 25.389999389648438,
+    "LOS std (cm)": 4.679999828338623,
+    "LOS min (cm)": 10.520000457763672,
+    "LOS max (cm)": 34.310001373291016,
+    "P5 (cm)": 17.110000610351562,
+    "P95 (cm)": 31.06999969482422
+   },
+   "La Guaira": {
+    "Valid pixels": 29848,
+    "Mean γ": 0.33,
+    "γ > 0.4 (%)": 25.4,
+    "Elevation median (m)": 283.0,
+    "LOS mean (cm)": 36.66999816894531,
+    "LOS median (cm)": 36.63999938964844,
+    "LOS std (cm)": 3.380000114440918,
+    "LOS min (cm)": 28.40999984741211,
+    "LOS max (cm)": 44.06999969482422,
+    "P5 (cm)": 31.290000915527344,
+    "P95 (cm)": 41.72999954223633
+   },
+   "Caracas valley": {
+    "Valid pixels": 116704,
+    "Mean γ": 0.51,
+    "γ > 0.4 (%)": 66.0,
+    "Elevation median (m)": 910.0,
+    "LOS mean (cm)": 21.3799991607666,
+    "LOS median (cm)": 20.6200008392334,
+    "LOS std (cm)": 5.75,
+    "LOS min (cm)": 10.5,
+    "LOS max (cm)": 35.189998626708984,
+    "P5 (cm)": 13.289999961853027,
+    "P95 (cm)": 31.799999237060547
+   },
+   "Los Teques - Altos Mirandinos": {
+    "Valid pixels": 53536,
+    "Mean γ": 0.41,
+    "γ > 0.4 (%)": 42.4,
+    "Elevation median (m)": 1242.0,
+    "LOS mean (cm)": 7.570000171661377,
+    "LOS median (cm)": 7.409999847412109,
+    "LOS std (cm)": 0.9200000166893005,
+    "LOS min (cm)": 5.079999923706055,
+    "LOS max (cm)": 12.149999618530273,
+    "P5 (cm)": 6.28000020980835,
+    "P95 (cm)": 9.640000343322754
+   },
+   "Maracay - Lake Valencia (south)": {
+    "Valid pixels": 151928,
+    "Mean γ": 0.38,
+    "γ > 0.4 (%)": 36.9,
+    "Elevation median (m)": 447.0,
+    "LOS mean (cm)": 10.6899995803833,
+    "LOS median (cm)": 10.5600004196167,
+    "LOS std (cm)": 0.9800000190734863,
+    "LOS min (cm)": 6.059999942779541,
+    "LOS max (cm)": 15.8100004196167,
+    "P5 (cm)": 9.300000190734863,
+    "P95 (cm)": 12.460000038146973
+   },
+   "Valencia": {
+    "Valid pixels": 207576,
+    "Mean γ": 0.43,
+    "γ > 0.4 (%)": 48.5,
+    "Elevation median (m)": 452.0,
+    "LOS mean (cm)": 0.09000000357627869,
+    "LOS median (cm)": 0.0,
+    "LOS std (cm)": 1.0099999904632568,
+    "LOS min (cm)": -6.519999980926514,
+    "LOS max (cm)": 5.110000133514404,
+    "P5 (cm)": -1.25,
+    "P95 (cm)": 1.809999942779541
+   },
+   "Puerto Cabello - Moron coast": {
+    "Valid pixels": 219112,
+    "Mean γ": 0.33,
+    "γ > 0.4 (%)": 25.1,
+    "Elevation median (m)": 23.0,
+    "LOS mean (cm)": 3.200000047683716,
+    "LOS median (cm)": 3.1600000858306885,
+    "LOS std (cm)": 3.009999990463257,
+    "LOS min (cm)": -8.300000190734863,
+    "LOS max (cm)": 9.949999809265137,
+    "P5 (cm)": -1.4199999570846558,
+    "P95 (cm)": 8.010000228881836
+   },
+   "Coastal range west (Henri Pittier)": {
+    "Valid pixels": 415522,
+    "Mean γ": 0.27,
+    "γ > 0.4 (%)": 9.4,
+    "Elevation median (m)": 593.0,
+    "LOS mean (cm)": 5.429999828338623,
+    "LOS median (cm)": 4.519999980926514,
+    "LOS std (cm)": 4.730000019073486,
+    "LOS min (cm)": -5.889999866485596,
+    "LOS max (cm)": 24.579999923706055,
+    "P5 (cm)": -0.6600000262260437,
+    "P95 (cm)": 15.149999618530273
+   }
+  },
+  "AD": {
+   "Catia La Mar": {
+    "Valid pixels": 29198,
+    "Mean γ": 0.37,
+    "γ > 0.4 (%)": 34.4,
+    "Elevation median (m)": 74.0,
+    "LOS mean (cm)": 38.41999816894531,
+    "LOS median (cm)": 38.15999984741211,
+    "LOS std (cm)": 5.360000133514404,
+    "LOS min (cm)": 26.139999389648438,
+    "LOS max (cm)": 51.310001373291016,
+    "P5 (cm)": 29.639999389648438,
+    "P95 (cm)": 47.16999816894531
+   },
+   "Maiquetia airport": {
+    "Valid pixels": 13609,
+    "Mean γ": 0.38,
+    "γ > 0.4 (%)": 36.9,
+    "Elevation median (m)": 58.0,
+    "LOS mean (cm)": 51.65999984741211,
+    "LOS median (cm)": 52.09000015258789,
+    "LOS std (cm)": 3.819999933242798,
+    "LOS min (cm)": 41.97999954223633,
+    "LOS max (cm)": 60.11000061035156,
+    "P5 (cm)": 45.52000045776367,
+    "P95 (cm)": 57.04999923706055
+   },
+   "La Guaira": {
+    "Valid pixels": 30011,
+    "Mean γ": 0.33,
+    "γ > 0.4 (%)": 24.3,
+    "Elevation median (m)": 285.0,
+    "LOS mean (cm)": 60.959999084472656,
+    "LOS median (cm)": 60.68000030517578,
+    "LOS std (cm)": 3.9100000858306885,
+    "LOS min (cm)": 49.380001068115234,
+    "LOS max (cm)": 69.31999969482422,
+    "P5 (cm)": 54.43000030517578,
+    "P95 (cm)": 67.19999694824219
+   },
+   "Caracas valley": {
+    "Valid pixels": 115960,
+    "Mean γ": 0.55,
+    "γ > 0.4 (%)": 70.2,
+    "Elevation median (m)": 910.0,
+    "LOS mean (cm)": 30.0,
+    "LOS median (cm)": 29.270000457763672,
+    "LOS std (cm)": 5.889999866485596,
+    "LOS min (cm)": 17.190000534057617,
+    "LOS max (cm)": 43.150001525878906,
+    "P5 (cm)": 20.719999313354492,
+    "P95 (cm)": 40.33000183105469
+   },
+   "Los Teques - Altos Mirandinos": {
+    "Valid pixels": 54096,
+    "Mean γ": 0.42,
+    "γ > 0.4 (%)": 44.3,
+    "Elevation median (m)": 1242.0,
+    "LOS mean (cm)": 12.84000015258789,
+    "LOS median (cm)": 12.529999732971191,
+    "LOS std (cm)": 1.1799999475479126,
+    "LOS min (cm)": 9.850000381469727,
+    "LOS max (cm)": 16.649999618530273,
+    "P5 (cm)": 11.180000305175781,
+    "P95 (cm)": 15.1899995803833
+   },
+   "Maracay - Lake Valencia (south)": {
+    "Valid pixels": 153264,
+    "Mean γ": 0.43,
+    "γ > 0.4 (%)": 46.1,
+    "Elevation median (m)": 447.0,
+    "LOS mean (cm)": 11.449999809265137,
+    "LOS median (cm)": 10.979999542236328,
+    "LOS std (cm)": 2.059999942779541,
+    "LOS min (cm)": 5.329999923706055,
+    "LOS max (cm)": 19.260000228881836,
+    "P5 (cm)": 8.890000343322754,
+    "P95 (cm)": 15.5
+   },
+   "Valencia": {
+    "Valid pixels": 207576,
+    "Mean γ": 0.49,
+    "γ > 0.4 (%)": 56.7,
+    "Elevation median (m)": 452.0,
+    "LOS mean (cm)": -0.6600000262260437,
+    "LOS median (cm)": 0.0,
+    "LOS std (cm)": 3.240000009536743,
+    "LOS min (cm)": -13.220000267028809,
+    "LOS max (cm)": 6.349999904632568,
+    "P5 (cm)": -6.139999866485596,
+    "P95 (cm)": 3.490000009536743
+   },
+   "Puerto Cabello - Moron coast": {
+    "Valid pixels": 219269,
+    "Mean γ": 0.32,
+    "γ > 0.4 (%)": 22.3,
+    "Elevation median (m)": 23.0,
+    "LOS mean (cm)": 25.329999923706055,
+    "LOS median (cm)": 25.260000228881836,
+    "LOS std (cm)": 2.0999999046325684,
+    "LOS min (cm)": 15.819999694824219,
+    "LOS max (cm)": 35.459999084472656,
+    "P5 (cm)": 22.020000457763672,
+    "P95 (cm)": 29.209999084472656
+   },
+   "Coastal range west (Henri Pittier)": {
+    "Valid pixels": 414408,
+    "Mean γ": 0.29,
+    "γ > 0.4 (%)": 12.8,
+    "Elevation median (m)": 593.0,
+    "LOS mean (cm)": 22.43000030517578,
+    "LOS median (cm)": 22.399999618530273,
+    "LOS std (cm)": 3.140000104904175,
+    "LOS min (cm)": 12.34000015258789,
+    "LOS max (cm)": 32.7599983215332,
+    "P5 (cm)": 16.979999542236328,
+    "P95 (cm)": 27.709999084472656
+   }
+  },
+  "AB": {
+   "Catia La Mar": {
+    "Valid pixels": 29198,
+    "Mean γ": 0.45,
+    "γ > 0.4 (%)": 52.3,
+    "Elevation median (m)": 74.0,
+    "LOS mean (cm)": -4.949999809265137,
+    "LOS median (cm)": -4.900000095367432,
+    "LOS std (cm)": 0.41999998688697815,
+    "LOS min (cm)": -6.829999923706055,
+    "LOS max (cm)": -3.319999933242798,
+    "P5 (cm)": -5.75,
+    "P95 (cm)": -4.380000114440918
+   },
+   "Maiquetia airport": {
+    "Valid pixels": 13609,
+    "Mean γ": 0.45,
+    "γ > 0.4 (%)": 54.6,
+    "Elevation median (m)": 58.0,
+    "LOS mean (cm)": -5.449999809265137,
+    "LOS median (cm)": -5.480000019073486,
+    "LOS std (cm)": 0.33000001311302185,
+    "LOS min (cm)": -7.210000038146973,
+    "LOS max (cm)": -3.740000009536743,
+    "P5 (cm)": -5.949999809265137,
+    "P95 (cm)": -4.829999923706055
+   },
+   "La Guaira": {
+    "Valid pixels": 30011,
+    "Mean γ": 0.35,
+    "γ > 0.4 (%)": 28.2,
+    "Elevation median (m)": 285.0,
+    "LOS mean (cm)": -6.210000038146973,
+    "LOS median (cm)": -6.079999923706055,
+    "LOS std (cm)": 1.0700000524520874,
+    "LOS min (cm)": -12.420000076293945,
+    "LOS max (cm)": -2.180000066757202,
+    "P5 (cm)": -7.900000095367432,
+    "P95 (cm)": -4.880000114440918
+   },
+   "Caracas valley": {
+    "Valid pixels": 115960,
+    "Mean γ": 0.53,
+    "γ > 0.4 (%)": 67.6,
+    "Elevation median (m)": 910.0,
+    "LOS mean (cm)": -2.309999942779541,
+    "LOS median (cm)": -2.359999895095825,
+    "LOS std (cm)": 0.7400000095367432,
+    "LOS min (cm)": -7.53000020980835,
+    "LOS max (cm)": 1.25,
+    "P5 (cm)": -3.440000057220459,
+    "P95 (cm)": -1.0099999904632568
+   },
+   "Los Teques - Altos Mirandinos": {
+    "Valid pixels": 54096,
+    "Mean γ": 0.4,
+    "γ > 0.4 (%)": 40.4,
+    "Elevation median (m)": 1242.0,
+    "LOS mean (cm)": -2.559999942779541,
+    "LOS median (cm)": -2.619999885559082,
+    "LOS std (cm)": 0.4399999976158142,
+    "LOS min (cm)": -4.820000171661377,
+    "LOS max (cm)": 1.2999999523162842,
+    "P5 (cm)": -3.140000104904175,
+    "P95 (cm)": -1.7799999713897705
+   },
+   "Maracay - Lake Valencia (south)": {
+    "Valid pixels": 153264,
+    "Mean γ": 0.39,
+    "γ > 0.4 (%)": 38.5,
+    "Elevation median (m)": 447.0,
+    "LOS mean (cm)": 3.4800000190734863,
+    "LOS median (cm)": 3.490000009536743,
+    "LOS std (cm)": 1.159999966621399,
+    "LOS min (cm)": -0.699999988079071,
+    "LOS max (cm)": 9.5600004196167,
+    "P5 (cm)": 1.6100000143051147,
+    "P95 (cm)": 5.559999942779541
+   },
+   "Valencia": {
+    "Valid pixels": 207576,
+    "Mean γ": 0.43,
+    "γ > 0.4 (%)": 48.3,
+    "Elevation median (m)": 452.0,
+    "LOS mean (cm)": -0.15000000596046448,
+    "LOS median (cm)": 0.0,
+    "LOS std (cm)": 0.9100000262260437,
+    "LOS min (cm)": -9.220000267028809,
+    "LOS max (cm)": 4.28000020980835,
+    "P5 (cm)": -1.75,
+    "P95 (cm)": 1.0800000429153442
+   },
+   "Puerto Cabello - Moron coast": {
+    "Valid pixels": 219269,
+    "Mean γ": 0.35,
+    "γ > 0.4 (%)": 29.2,
+    "Elevation median (m)": 23.0,
+    "LOS mean (cm)": -7.630000114440918,
+    "LOS median (cm)": -7.5,
+    "LOS std (cm)": 1.2799999713897705,
+    "LOS min (cm)": -12.5,
+    "LOS max (cm)": 1.5099999904632568,
+    "P5 (cm)": -9.5,
+    "P95 (cm)": -6.079999923706055
+   },
+   "Coastal range west (Henri Pittier)": {
+    "Valid pixels": 414408,
+    "Mean γ": 0.27,
+    "γ > 0.4 (%)": 10.4,
+    "Elevation median (m)": 593.0,
+    "LOS mean (cm)": -5.860000133514404,
+    "LOS median (cm)": -6.460000038146973,
+    "LOS std (cm)": 3.0,
+    "LOS min (cm)": -14.4399995803833,
+    "LOS max (cm)": 5.119999885559082,
+    "P5 (cm)": -9.899999618530273,
+    "P95 (cm)": -0.05000000074505806
+   }
+  },
+  "CD": {
+   "Catia La Mar": {
+    "Valid pixels": 29086,
+    "Mean γ": 0.44,
+    "γ > 0.4 (%)": 52.0,
+    "Elevation median (m)": 74.0,
+    "LOS mean (cm)": 8.420000076293945,
+    "LOS median (cm)": 8.460000038146973,
+    "LOS std (cm)": 0.4399999976158142,
+    "LOS min (cm)": 6.25,
+    "LOS max (cm)": 9.949999809265137,
+    "P5 (cm)": 7.650000095367432,
+    "P95 (cm)": 8.989999771118164
+   },
+   "Maiquetia airport": {
+    "Valid pixels": 13701,
+    "Mean γ": 0.46,
+    "γ > 0.4 (%)": 56.0,
+    "Elevation median (m)": 57.0,
+    "LOS mean (cm)": 7.570000171661377,
+    "LOS median (cm)": 7.599999904632568,
+    "LOS std (cm)": 0.5600000023841858,
+    "LOS min (cm)": 3.880000114440918,
+    "LOS max (cm)": 9.270000457763672,
+    "P5 (cm)": 6.760000228881836,
+    "P95 (cm)": 8.539999961853027
+   },
+   "La Guaira": {
+    "Valid pixels": 29875,
+    "Mean γ": 0.36,
+    "γ > 0.4 (%)": 29.8,
+    "Elevation median (m)": 284.0,
+    "LOS mean (cm)": 6.510000228881836,
+    "LOS median (cm)": 6.610000133514404,
+    "LOS std (cm)": 1.0299999713897705,
+    "LOS min (cm)": 2.430000066757202,
+    "LOS max (cm)": 11.859999656677246,
+    "P5 (cm)": 4.789999961853027,
+    "P95 (cm)": 8.539999961853027
+   },
+   "Caracas valley": {
+    "Valid pixels": 116704,
+    "Mean γ": 0.6,
+    "γ > 0.4 (%)": 75.6,
+    "Elevation median (m)": 910.0,
+    "LOS mean (cm)": 8.399999618530273,
+    "LOS median (cm)": 8.399999618530273,
+    "LOS std (cm)": 0.5,
+    "LOS min (cm)": 4.139999866485596,
+    "LOS max (cm)": 10.470000267028809,
+    "P5 (cm)": 7.519999980926514,
+    "P95 (cm)": 9.239999771118164
+   },
+   "Los Teques - Altos Mirandinos": {
+    "Valid pixels": 53309,
+    "Mean γ": 0.47,
+    "γ > 0.4 (%)": 55.6,
+    "Elevation median (m)": 1243.0,
+    "LOS mean (cm)": 5.480000019073486,
+    "LOS median (cm)": 5.570000171661377,
+    "LOS std (cm)": 0.5799999833106995,
+    "LOS min (cm)": 3.0799999237060547,
+    "LOS max (cm)": 8.350000381469727,
+    "P5 (cm)": 4.570000171661377,
+    "P95 (cm)": 6.360000133514404
+   },
+   "Maracay - Lake Valencia (south)": {
+    "Valid pixels": 151520,
+    "Mean γ": 0.45,
+    "γ > 0.4 (%)": 50.3,
+    "Elevation median (m)": 447.0,
+    "LOS mean (cm)": 0.3499999940395355,
+    "LOS median (cm)": 0.25,
+    "LOS std (cm)": 1.0199999809265137,
+    "LOS min (cm)": -4.519999980926514,
+    "LOS max (cm)": 5.369999885559082,
+    "P5 (cm)": -1.1799999475479126,
+    "P95 (cm)": 2.4100000858306885
+   },
+   "Valencia": {
+    "Valid pixels": 207204,
+    "Mean γ": 0.51,
+    "γ > 0.4 (%)": 59.4,
+    "Elevation median (m)": 452.0,
+    "LOS mean (cm)": -0.46000000834465027,
+    "LOS median (cm)": 0.0,
+    "LOS std (cm)": 1.8600000143051147,
+    "LOS min (cm)": -10.4399995803833,
+    "LOS max (cm)": 3.299999952316284,
+    "P5 (cm)": -3.490000009536743,
+    "P95 (cm)": 1.5199999809265137
+   },
+   "Puerto Cabello - Moron coast": {
+    "Valid pixels": 219023,
+    "Mean γ": 0.36,
+    "γ > 0.4 (%)": 29.9,
+    "Elevation median (m)": 23.0,
+    "LOS mean (cm)": 12.75,
+    "LOS median (cm)": 12.789999961853027,
+    "LOS std (cm)": 0.9399999976158142,
+    "LOS min (cm)": 6.130000114440918,
+    "LOS max (cm)": 18.209999084472656,
+    "P5 (cm)": 11.220000267028809,
+    "P95 (cm)": 14.180000305175781
+   },
+   "Coastal range west (Henri Pittier)": {
+    "Valid pixels": 414408,
+    "Mean γ": 0.29,
+    "γ > 0.4 (%)": 13.2,
+    "Elevation median (m)": 593.0,
+    "LOS mean (cm)": 6.130000114440918,
+    "LOS median (cm)": 5.460000038146973,
+    "LOS std (cm)": 2.740000009536743,
+    "LOS min (cm)": -2.299999952316284,
+    "LOS max (cm)": 14.739999771118164,
+    "P5 (cm)": 2.140000104904175,
+    "P95 (cm)": 10.40999984741211
+   }
+  }
+ },
+ "noise_floor": {
+  "BC": {
+   "pixels": 1796047,
+   "std (cm)": 9.489511489868164,
+   "P5-P95 half-range (cm)": 14.581611633300781,
+   "MAD·1.4826 (cm)": 9.309597969055176,
+   "ramp east (cm/km)": 0.10792609632290814,
+   "ramp north (cm/km)": -0.01697602254525208,
+   "ramp magnitude (cm/km)": 0.10925304393452182,
+   "std after plane removal (cm)": 6.016603469848633,
+   "MAD·1.4826 after plane removal (cm)": 4.6346306800842285
+  },
+  "AD": {
+   "pixels": 2094517,
+   "std (cm)": 12.680005073547363,
+   "P5-P95 half-range (cm)": 20.695960998535156,
+   "MAD·1.4826 (cm)": 11.399694442749023,
+   "ramp east (cm/km)": 0.09210663034207035,
+   "ramp north (cm/km)": 0.38832572901014534,
+   "ramp magnitude (cm/km)": 0.3990996155901827,
+   "std after plane removal (cm)": 6.758649826049805,
+   "MAD·1.4826 after plane removal (cm)": 6.196486473083496
+  },
+  "AB": {
+   "pixels": 1980503,
+   "std (cm)": 4.563571453094482,
+   "P5-P95 half-range (cm)": 7.108377933502197,
+   "MAD·1.4826 (cm)": 5.552206516265869,
+   "ramp east (cm/km)": 0.005724344930710928,
+   "ramp north (cm/km)": -0.15439269007361192,
+   "ramp magnitude (cm/km)": 0.1544987730470768,
+   "std after plane removal (cm)": 3.198901891708374,
+   "MAD·1.4826 after plane removal (cm)": 2.9484517574310303
+  },
+  "CD": {
+   "pixels": 2484513,
+   "std (cm)": 5.053466320037842,
+   "P5-P95 half-range (cm)": 7.714540958404541,
+   "MAD·1.4826 (cm)": 5.37732458114624,
+   "ramp east (cm/km)": -0.009770954415922002,
+   "ramp north (cm/km)": 0.22184590571002474,
+   "ramp magnitude (cm/km)": 0.22206097682956188,
+   "std after plane removal (cm)": 2.447178602218628,
+   "MAD·1.4826 after plane removal (cm)": 2.215479612350464
+  }
+ },
+ "threshold_sensitivity": {
+  "0.3": {
+   "Pixels kept (%)": 39.7,
+   "LOS spread, std (cm)": 9.4,
+   "Catia La Mar median (cm)": 10.5,
+   "Maiquetia airport median (cm)": 25.0,
+   "La Guaira median (cm)": 37.0,
+   "Caracas valley median (cm)": 20.6,
+   "Puerto Cabello - Moron coast median (cm)": 2.0
+  },
+  "0.4": {
+   "Pixels kept (%)": 16.6,
+   "LOS spread, std (cm)": 9.49,
+   "Catia La Mar median (cm)": 10.1,
+   "Maiquetia airport median (cm)": 25.4,
+   "La Guaira median (cm)": 36.6,
+   "Caracas valley median (cm)": 20.6,
+   "Puerto Cabello - Moron coast median (cm)": 3.2
+  },
+  "0.5": {
+   "Pixels kept (%)": 7.0,
+   "LOS spread, std (cm)": 9.5,
+   "Catia La Mar median (cm)": 9.4,
+   "Maiquetia airport median (cm)": 26.1,
+   "La Guaira median (cm)": 36.3,
+   "Caracas valley median (cm)": 20.6,
+   "Puerto Cabello - Moron coast median (cm)": 4.0
+  },
+  "0.6": {
+   "Pixels kept (%)": 3.3,
+   "LOS spread, std (cm)": 9.47,
+   "Catia La Mar median (cm)": 9.1,
+   "Maiquetia airport median (cm)": 26.7,
+   "La Guaira median (cm)": 36.3,
+   "Caracas valley median (cm)": 20.5,
+   "Puerto Cabello - Moron coast median (cm)": 4.5
+  }
+ },
+ "elevation_regression": {
+  "all": {
+   "slope_cm_per_km": 10.582241362315873,
+   "intercept_cm": -1.1239774979900374,
+   "r": 0.5518874212688659,
+   "r2": 0.3045797257547987,
+   "std_before_cm": 9.48951143675436,
+   "std_after_cm": 7.913480335651276,
+   "n": 1796047.0
+  },
+  "far_field": {
+   "slope_cm_per_km": 1.6665959596928082,
+   "intercept_cm": 1.5181142953841205,
+   "r": 0.08129620265076799,
+   "r2": 0.006609072565434737,
+   "std_before_cm": 5.606133153775603,
+   "std_after_cm": 5.587576772418637,
+   "n": 675462.0
+  }
+ },
+ "closure": {
+  "median_abs_remainder_fringe": 0.08172452449798584,
+  "zones_closure": {
+   "Catia La Mar": {
+    "pixels": 9779.0,
+    "dominant k (fringes)": 9.0,
+    "share of pixels with that k (%)": 86.66530320073628,
+    "median difference (cm)": 24.720901489257812
+   },
+   "Maiquetia airport": {
+    "pixels": 5457.0,
+    "dominant k (fringes)": 9.0,
+    "share of pixels with that k (%)": 90.470954737035,
+    "median difference (cm)": 24.54387664794922
+   },
+   "La Guaira": {
+    "pixels": 7576.0,
+    "dominant k (fringes)": 9.0,
+    "share of pixels with that k (%)": 58.39493136219641,
+    "median difference (cm)": 24.514175415039062
+   },
+   "Caracas valley": {
+    "pixels": 77070.0,
+    "dominant k (fringes)": 1.0,
+    "share of pixels with that k (%)": 99.04372648241858,
+    "median difference (cm)": 2.4142322540283203
+   },
+   "Los Teques - Altos Mirandinos": {
+    "pixels": 22711.0,
+    "dominant k (fringes)": 1.0,
+    "share of pixels with that k (%)": 98.9916780414777,
+    "median difference (cm)": 2.291823387145996
+   },
+   "Maracay - Lake Valencia (south)": {
+    "pixels": 56013.0,
+    "dominant k (fringes)": -1.0,
+    "share of pixels with that k (%)": 97.45059182689732,
+    "median difference (cm)": -3.236691474914551
+   },
+   "Valencia": {
+    "pixels": 100694.0,
+    "dominant k (fringes)": 0.0,
+    "share of pixels with that k (%)": 98.55900053627823,
+    "median difference (cm)": -0.26666831970214844
+   },
+   "Puerto Cabello - Moron coast": {
+    "pixels": 55031.0,
+    "dominant k (fringes)": 6.0,
+    "share of pixels with that k (%)": 68.33421162617434,
+    "median difference (cm)": 16.43514633178711
+   },
+   "Coastal range west (Henri Pittier)": {
+    "pixels": 39251.0,
+    "dominant k (fringes)": 8.0,
+    "share of pixels with that k (%)": 20.045349163078647,
+    "median difference (cm)": 17.81139373779297
+   }
+  },
+  "zones_ad_bc": {
+   "Catia La Mar": {
+    "pixels": 9779.0,
+    "dominant k (fringes)": 10.0,
+    "share of pixels with that k (%)": 83.43388894569996,
+    "median difference (cm)": 28.165668487548828
+   },
+   "Maiquetia airport": {
+    "pixels": 5457.0,
+    "dominant k (fringes)": 9.0,
+    "share of pixels with that k (%)": 51.01704233095107,
+    "median difference (cm)": 26.53980255126953
+   },
+   "La Guaira": {
+    "pixels": 7576.0,
+    "dominant k (fringes)": 9.0,
+    "share of pixels with that k (%)": 56.57338965153115,
+    "median difference (cm)": 24.84413719177246
+   },
+   "Caracas valley": {
+    "pixels": 77070.0,
+    "dominant k (fringes)": 3.0,
+    "share of pixels with that k (%)": 90.21798365122616,
+    "median difference (cm)": 8.513477325439453
+   },
+   "Los Teques - Altos Mirandinos": {
+    "pixels": 22711.0,
+    "dominant k (fringes)": 2.0,
+    "share of pixels with that k (%)": 84.23671348685659,
+    "median difference (cm)": 5.138556480407715
+   },
+   "Maracay - Lake Valencia (south)": {
+    "pixels": 56013.0,
+    "dominant k (fringes)": 0.0,
+    "share of pixels with that k (%)": 58.3846607037652,
+    "median difference (cm)": 0.19882774353027344
+   },
+   "Valencia": {
+    "pixels": 100694.0,
+    "dominant k (fringes)": 0.0,
+    "share of pixels with that k (%)": 46.22221780840964,
+    "median difference (cm)": -0.2127898931503296
+   },
+   "Puerto Cabello - Moron coast": {
+    "pixels": 55031.0,
+    "dominant k (fringes)": 8.0,
+    "share of pixels with that k (%)": 47.498682560738494,
+    "median difference (cm)": 21.767431259155273
+   },
+   "Coastal range west (Henri Pittier)": {
+    "pixels": 39251.0,
+    "dominant k (fringes)": 8.0,
+    "share of pixels with that k (%)": 16.853073807036765,
+    "median difference (cm)": 17.601577758789062
+   }
+  },
+  "ad_minus_bc": {
+   "median_raw": 7.5534749031066895,
+   "robust_sigma_raw": 9.616192817687988,
+   "median_deramped": -0.944361686706543,
+   "robust_sigma_deramped": 4.002119541168213,
+   "ramp east (cm/km)": -0.015586682074874158,
+   "ramp north (cm/km)": 0.3855207566271224,
+   "ramp magnitude (cm/km)": 0.38583571432470076
+  },
+  "closure": {
+   "median_raw": 2.4332375526428223,
+   "robust_sigma_raw": 8.13013744354248,
+   "median_deramped": -1.1482901573181152,
+   "robust_sigma_deramped": 5.4294257164001465,
+   "ramp east (cm/km)": -0.010352591418544357,
+   "ramp north (cm/km)": 0.32352414773301785,
+   "ramp magnitude (cm/km)": 0.3236897439145313
+  },
+  "r_ad_bc": 0.664141217526824,
+  "r_ad_bc_deramped": 0.8522083827015345
+ },
+ "gnss": {
+  "BC": {
+   "CCS1": {
+    "Incidence (deg)": 42.2,
+    "GNSS dE/dN/dU (cm)": "-46.3 / -0.7 / +3.0",
+    "GNSS projected to S1 LOS (cm)": 32.8,
+    "InSAR LOS median (cm)": 22.7,
+    "InSAR LOS P10-P90 (cm)": "+18.5 to +28.4",
+    "Pixels": 24176,
+    "InSAR − GNSS (cm)": -10.1
+   },
+   "INTU": {
+    "Incidence (deg)": 42.3,
+    "GNSS dE/dN/dU (cm)": "-44.6 / +6.2 / +0.6",
+    "GNSS projected to S1 LOS (cm)": 29.0,
+    "InSAR LOS median (cm)": 21.2,
+    "InSAR LOS P10-P90 (cm)": "+17.3 to +26.5",
+    "Pixels": 23355,
+    "InSAR − GNSS (cm)": -7.8
+   }
+  },
+  "AD": {
+   "CCS1": {
+    "Incidence (deg)": 42.2,
+    "GNSS dE/dN/dU (cm)": "-46.3 / -0.7 / +3.0",
+    "GNSS projected to S1 LOS (cm)": 32.8,
+    "InSAR LOS median (cm)": 31.8,
+    "InSAR LOS P10-P90 (cm)": "+27.5 to +37.6",
+    "Pixels": 25635,
+    "InSAR − GNSS (cm)": -1.0
+   },
+   "INTU": {
+    "Incidence (deg)": 42.3,
+    "GNSS dE/dN/dU (cm)": "-44.6 / +6.2 / +0.6",
+    "GNSS projected to S1 LOS (cm)": 29.0,
+    "InSAR LOS median (cm)": 30.5,
+    "InSAR LOS P10-P90 (cm)": "+26.2 to +35.9",
+    "Pixels": 24634,
+    "InSAR − GNSS (cm)": 1.5
+   }
+  },
+  "AB": {
+   "CCS1": {
+    "Incidence (deg)": 42.2,
+    "GNSS dE/dN/dU (cm)": "-46.3 / -0.7 / +3.0",
+    "GNSS projected to S1 LOS (cm)": 32.8,
+    "InSAR LOS median (cm)": -1.7,
+    "InSAR LOS P10-P90 (cm)": "-2.7 to -1.0",
+    "Pixels": 25015,
+    "InSAR − GNSS (cm)": -34.5
+   },
+   "INTU": {
+    "Incidence (deg)": 42.3,
+    "GNSS dE/dN/dU (cm)": "-44.6 / +6.2 / +0.6",
+    "GNSS projected to S1 LOS (cm)": 29.0,
+    "InSAR LOS median (cm)": -1.8,
+    "InSAR LOS P10-P90 (cm)": "-2.6 to -1.1",
+    "Pixels": 23851,
+    "InSAR − GNSS (cm)": -30.8
+   }
+  },
+  "CD": {
+   "CCS1": {
+    "Incidence (deg)": 42.2,
+    "GNSS dE/dN/dU (cm)": "-46.3 / -0.7 / +3.0",
+    "GNSS projected to S1 LOS (cm)": 32.8,
+    "InSAR LOS median (cm)": 8.4,
+    "InSAR LOS P10-P90 (cm)": "+8.1 to +8.7",
+    "Pixels": 27035,
+    "InSAR − GNSS (cm)": -24.4
+   },
+   "INTU": {
+    "Incidence (deg)": 42.3,
+    "GNSS dE/dN/dU (cm)": "-44.6 / +6.2 / +0.6",
+    "GNSS projected to S1 LOS (cm)": 29.0,
+    "InSAR LOS median (cm)": 8.5,
+    "InSAR LOS P10-P90 (cm)": "+8.2 to +9.0",
+    "Pixels": 26061,
+    "InSAR − GNSS (cm)": -20.5
+   }
+  }
+ },
+ "nisar_imageserver_bc": {
+  "A162 asc 13-25 Jun": {
+   "Overlap pixels (γ>0.4)": 111138,
+   "r (raw NISAR vs S1)": 0.7616573009051608,
+   "r (projected vs S1)": 0.7813423490190938,
+   "S1 P2-P98 range (cm)": 7.80036735534668,
+   "Projected P2-P98 range (cm)": 5.8609007758548355,
+   "Offset removed (cm)": -8.702976251792807,
+   "RMSE after offset (cm)": 1.3510195485907268,
+   "Robust residual σ (cm)": 0.8341865793986994,
+   "Amplitude ratio projected / S1": 0.7513621485836232
+  },
+  "A61 asc 18-30 Jun": {
+   "Overlap pixels (γ>0.4)": 450452,
+   "r (raw NISAR vs S1)": 0.6708716260770681,
+   "r (projected vs S1)": 0.6711269787926625,
+   "S1 P2-P98 range (cm)": 33.12620544433594,
+   "Projected P2-P98 range (cm)": 75.81600313444558,
+   "Offset removed (cm)": -1.3909980059450202,
+   "RMSE after offset (cm)": 12.954067967674861,
+   "Robust residual σ (cm)": 4.5565230628554705,
+   "Amplitude ratio projected / S1": 2.2887017126620197
+  },
+  "D54 desc 17-29 Jun": {
+   "Overlap pixels (γ>0.4)": 644611,
+   "r (raw NISAR vs S1)": -0.6543791576085851,
+   "r (projected vs S1)": 0.6696773046006863,
+   "S1 P2-P98 range (cm)": 19.835113525390625,
+   "Projected P2-P98 range (cm)": 19.865724558206544,
+   "Offset removed (cm)": -1.5239921089011368,
+   "RMSE after offset (cm)": 4.334477109349233,
+   "Robust residual σ (cm)": 3.204108394307754,
+   "Amplitude ratio projected / S1": 1.0015432748986657
+  }
+ },
+ "nisar_imageserver_ad": {
+  "A162 asc 13-25 Jun": {
+   "Overlap pixels (γ>0.4)": 138010,
+   "r (raw NISAR vs S1)": 0.45480561542461656,
+   "r (projected vs S1)": 0.49819487763495096,
+   "S1 P2-P98 range (cm)": 10.638778686523438,
+   "Projected P2-P98 range (cm)": 5.891501803769215,
+   "Offset removed (cm)": -9.797790879475379,
+   "RMSE after offset (cm)": 2.4346361758835164,
+   "Robust residual σ (cm)": 2.635998179958782,
+   "Amplitude ratio projected / S1": 0.5537761407925718
+  },
+  "A61 asc 18-30 Jun": {
+   "Overlap pixels (γ>0.4)": 491365,
+   "r (raw NISAR vs S1)": 0.7579608748831528,
+   "r (projected vs S1)": 0.7547818910463822,
+   "S1 P2-P98 range (cm)": 42.82940673828125,
+   "Projected P2-P98 range (cm)": 73.70254362199725,
+   "Offset removed (cm)": 6.410415706923249,
+   "RMSE after offset (cm)": 11.115996170732197,
+   "Robust residual σ (cm)": 5.378409370041306,
+   "Amplitude ratio projected / S1": 1.7208397041867347
+  },
+  "D54 desc 17-29 Jun": {
+   "Overlap pixels (γ>0.4)": 851389,
+   "r (raw NISAR vs S1)": -0.8444989222903021,
+   "r (projected vs S1)": 0.8382693903204224,
+   "S1 P2-P98 range (cm)": 30.021503448486328,
+   "Projected P2-P98 range (cm)": 20.997737603359422,
+   "Offset removed (cm)": 0.6933225136812706,
+   "RMSE after offset (cm)": 4.507891600625793,
+   "Robust residual σ (cm)": 4.596185346197648,
+   "Amplitude ratio projected / S1": 0.6994232530489115
+  }
+ },
+ "nisar_gunw": {
+  "west_rel_valencia": {
+   "Valencia": {
+    "B–C": 0.0,
+    "A–D": 0.0,
+    "NISAR A162": 0.0,
+    "NISAR D54": 0.0,
+    "NISAR asc+desc": 0.0,
+    "NISAR asc+desc (no iono)": 0.0
+   },
+   "Maracay - Lake Valencia (south)": {
+    "B–C": 10.56428337097168,
+    "A–D": 10.821440696716309,
+    "NISAR A162": 2.2664470342108536,
+    "NISAR D54": 5.830362766519894,
+    "NISAR asc+desc": 5.904980182647705,
+    "NISAR asc+desc (no iono)": 0.8796865940093994
+   },
+   "Puerto Cabello - Moron coast": {
+    "B–C": 3.157954692840576,
+    "A–D": 25.55559730529785,
+    "NISAR A162": 14.618815448553836,
+    "NISAR D54": 15.713986229562929,
+    "NISAR asc+desc": 15.747673034667969,
+    "NISAR asc+desc (no iono)": 14.388690948486328
+   },
+   "Coastal range west (Henri Pittier)": {
+    "B–C": 4.521553993225098,
+    "A–D": 22.51466178894043,
+    "NISAR A162": 20.054788368205138,
+    "NISAR D54": 26.700623174490005,
+    "NISAR asc+desc": 26.664979934692383,
+    "NISAR asc+desc (no iono)": 19.95958709716797
+   }
+  },
+  "east_rel_caracas": {
+   "Caracas valley": {
+    "B–C": 0.0,
+    "A–D": 0.0,
+    "NISAR A61": 0.0,
+    "NISAR A61 (no iono)": 0.0
+   },
+   "Los Teques - Altos Mirandinos": {
+    "B–C": -13.213356018066406,
+    "A–D": -16.61941146850586,
+    "NISAR A61": -11.508893393293675,
+    "NISAR A61 (no iono)": -7.811588989054226
+   },
+   "Catia La Mar": {
+    "B–C": -10.565549850463867,
+    "A–D": 9.042701721191406,
+    "NISAR A61": 10.737099485586498,
+    "NISAR A61 (no iono)": 10.673142868883295
+   },
+   "Maiquetia airport": {
+    "B–C": 4.770334243774414,
+    "A–D": 22.797897338867188,
+    "NISAR A61": 26.40637332424643,
+    "NISAR A61 (no iono)": 23.99831958599939
+   },
+   "La Guaira": {
+    "B–C": 16.020771026611328,
+    "A–D": 31.496273040771484,
+    "NISAR A61": 42.288261914404586,
+    "NISAR A61 (no iono)": 36.90963510302475
+   }
+  },
+  "puerto_cabello_dE_dU": [
+   -27.616029739379883,
+   1.311811089515686
+  ],
+  "puerto_cabello_dE_dU_no_iono": [
+   -32.43208694458008,
+   -3.9662094116210938
+  ],
+  "meta": {
+   "A162 asc 13-25 Jun": {
+    "referenceZeroDopplerStartTime": "2026-06-13T10:06:23.000000000",
+    "secondaryZeroDopplerStartTime": "2026-06-25T10:06:22.000000000",
+    "trackNumber": "162",
+    "frameNumber": "6",
+    "productVersion": "1.0.11",
+    "wavelength_m": "0.2419632429378531"
+   },
+   "A61 asc 18-30 Jun": {
+    "referenceZeroDopplerStartTime": "2026-06-18T09:58:36.000000000",
+    "secondaryZeroDopplerStartTime": "2026-06-30T09:58:35.000000000",
+    "trackNumber": "61",
+    "frameNumber": "7",
+    "productVersion": "1.0.11",
+    "wavelength_m": "0.2419632429378531"
+   },
+   "D54 desc 17-29 Jun": {
+    "referenceZeroDopplerStartTime": "2026-06-17T23:02:35.000000000",
+    "secondaryZeroDopplerStartTime": "2026-06-29T23:02:35.000000000",
+    "trackNumber": "54",
+    "frameNumber": "83",
+    "productVersion": "1.0.11",
+    "wavelength_m": "0.2419632429378531"
+   }
+  },
+  "incidence_median": {
+   "A162 asc 13-25 Jun": 37.81343460083008,
+   "A61 asc 18-30 Jun": 45.97800827026367,
+   "D54 desc 17-29 Jun": 45.389739990234375
+  }
+ },
+ "geolocation": {
+  "kept": 17,
+  "rejected": 5,
+  "rejected sectors (deg)": [
+   67,
+   247
+  ],
+  "median |offset| kept (m)": 24.240297317504883,
+  "dE (m)": -4.322923319502911,
+  "dN (m)": 23.445477044071747,
+  "σE (m)": 8.60476653666981,
+  "σN (m)": 8.254459886079822,
+  "rms residual (m)": 22.194231861863216,
+  "sectors": [
+   {
+    "sector (deg)": 22.5,
+    "nE": 0.2379911953847768,
+    "nN": 0.934508930794642,
+    "pixels": 25504,
+    "water γ": 0.22118240594863892,
+    "land γ": 0.289002001285553,
+    "offset (m)": 24.944896697998047,
+    "pair": "BC"
+   },
+   {
+    "sector (deg)": 112.5,
+    "nE": 0.945622112003557,
+    "nN": -0.19970787853082858,
+    "pixels": 5890,
+    "water γ": 0.2144472301006317,
+    "land γ": 0.2678590714931488,
+    "offset (m)": -26.027036666870117,
+    "pair": "BC"
+   },
+   {
+    "sector (deg)": 202.5,
+    "nE": -0.23976115842934775,
+    "nN": -0.9258626989879138,
+    "pixels": 7220,
+    "water γ": 0.2176770716905594,
+    "land γ": 0.2544848322868347,
+    "offset (m)": -12.158621072323156,
+    "pair": "BC"
+   },
+   {
+    "sector (deg)": 247.5,
+    "nE": -0.9001925363636342,
+    "nN": -0.39530866892737904,
+    "pixels": 5418,
+    "water γ": 0.21746355295181274,
+    "land γ": 0.2639031857252121,
+    "offset (m)": 197.21932049694402,
+    "pair": "BC"
+   },
+   {
+    "sector (deg)": 292.5,
+    "nE": -0.9134137726462748,
+    "nN": 0.31540603350065727,
+    "pixels": 19763,
+    "water γ": 0.21793481707572937,
+    "land γ": 0.2590045928955078,
+    "offset (m)": -7.5366530418396,
+    "pair": "BC"
+   },
+   {
+    "sector (deg)": 22.5,
+    "nE": 0.24274295249431785,
+    "nN": 0.9331746978545314,
+    "pixels": 25415,
+    "water γ": 0.2279546856880188,
+    "land γ": 0.2931711673736572,
+    "offset (m)": -2.0308008193969727,
+    "pair": "AD"
+   },
+   {
+    "sector (deg)": 67.5,
+    "nE": 0.8804749589238552,
+    "nN": 0.4359147177465819,
+    "pixels": 6205,
+    "water γ": 0.23754440993070602,
+    "land γ": 0.2798206955194473,
+    "offset (m)": 534.8015299864866,
+    "pair": "AD"
+   },
+   {
+    "sector (deg)": 112.5,
+    "nE": 0.9441676054947217,
+    "nN": -0.20667172065616812,
+    "pixels": 5607,
+    "water γ": 0.23020324110984802,
+    "land γ": 0.27803364396095276,
+    "offset (m)": -29.528347969055176,
+    "pair": "AD"
+   },
+   {
+    "sector (deg)": 157.5,
+    "nE": 0.4517794696731618,
+    "nN": -0.8633306266405537,
+    "pixels": 3712,
+    "water γ": 0.23602589219808578,
+    "land γ": 0.2743767201900482,
+    "offset (m)": -46.4938439045219,
+    "pair": "AD"
+   },
+   {
+    "sector (deg)": 202.5,
+    "nE": -0.2432909118903246,
+    "nN": -0.9263188923007438,
+    "pixels": 7283,
+    "water γ": 0.231172077357769,
+    "land γ": 0.2774602174758911,
+    "offset (m)": -6.719294547850684,
+    "pair": "AD"
+   },
+   {
+    "sector (deg)": 247.5,
+    "nE": -0.9003407375974278,
+    "nN": -0.3960396143603521,
+    "pixels": 5394,
+    "water γ": 0.2263294830918312,
+    "land γ": 0.27556920051574707,
+    "offset (m)": 263.38270594329344,
+    "pair": "AD"
+   },
+   {
+    "sector (deg)": 292.5,
+    "nE": -0.914483697113021,
+    "nN": 0.31170992487781907,
+    "pixels": 19619,
+    "water γ": 0.2305305302143097,
+    "land γ": 0.2615143060684204,
+    "offset (m)": -24.240297317504883,
+    "pair": "AD"
+   },
+   {
+    "sector (deg)": 22.5,
+    "nE": 0.24274295249431785,
+    "nN": 0.9331746978545314,
+    "pixels": 25415,
+    "water γ": 0.22879937291145325,
+    "land γ": 0.29929012060165405,
+    "offset (m)": 12.956432342529297,
+    "pair": "AB"
+   },
+   {
+    "sector (deg)": 112.5,
+    "nE": 0.9441676054947217,
+    "nN": -0.20667172065616812,
+    "pixels": 5607,
+    "water γ": 0.22831785678863525,
+    "land γ": 0.2754327654838562,
+    "offset (m)": -31.58024024963379,
+    "pair": "AB"
+   },
+   {
+    "sector (deg)": 202.5,
+    "nE": -0.2432909118903246,
+    "nN": -0.9263188923007438,
+    "pixels": 7283,
+    "water γ": 0.22405027598142624,
+    "land γ": 0.2642314285039902,
+    "offset (m)": -5.303850915094131,
+    "pair": "AB"
+   },
+   {
+    "sector (deg)": 247.5,
+    "nE": -0.9003407375974278,
+    "nN": -0.3960396143603521,
+    "pixels": 5394,
+    "water γ": 0.21399839967489243,
+    "land γ": 0.2770065367221832,
+    "offset (m)": 205.15469422937895,
+    "pair": "AB"
+   },
+   {
+    "sector (deg)": 292.5,
+    "nE": -0.914483697113021,
+    "nN": 0.31170992487781907,
+    "pixels": 19619,
+    "water γ": 0.2185991108417511,
+    "land γ": 0.25798627734184265,
+    "offset (m)": -19.01883888244629,
+    "pair": "AB"
+   },
+   {
+    "sector (deg)": 22.5,
+    "nE": 0.23465442215791002,
+    "nN": 0.935508806595572,
+    "pixels": 25493,
+    "water γ": 0.22420808672904968,
+    "land γ": 0.3335663378238678,
+    "offset (m)": 71.24941635131836,
+    "pair": "CD"
+   },
+   {
+    "sector (deg)": 112.5,
+    "nE": 0.9427030292488029,
+    "nN": -0.2149432546312259,
+    "pixels": 5500,
+    "water γ": 0.21601101756095886,
+    "land γ": 0.2793416976928711,
+    "offset (m)": -25.219676971435547,
+    "pair": "CD"
+   },
+   {
+    "sector (deg)": 202.5,
+    "nE": -0.24302321641381805,
+    "nN": -0.924360071097275,
+    "pixels": 7206,
+    "water γ": 0.2115468978881836,
+    "land γ": 0.2541096955537796,
+    "offset (m)": -26.443708315675618,
+    "pair": "CD"
+   },
+   {
+    "sector (deg)": 247.5,
+    "nE": -0.8988670468316735,
+    "nN": -0.39587763123196407,
+    "pixels": 5436,
+    "water γ": 0.20924460887908936,
+    "land γ": 0.2790539115667343,
+    "offset (m)": 137.23340939129812,
+    "pair": "CD"
+   },
+   {
+    "sector (deg)": 292.5,
+    "nE": -0.9124031954677225,
+    "nN": 0.31882829572689,
+    "pixels": 19483,
+    "water γ": 0.21430547535419464,
+    "land γ": 0.2747911810874939,
+    "offset (m)": 2.261211395263672,
+    "pair": "CD"
+   }
+  ]
+ },
+ "westward_implied": {
+  "BC": {
+   "Catia La Mar": 15.530670649292642,
+   "Maiquetia airport": 38.82874071252996,
+   "La Guaira": 55.69728001012078,
+   "Caracas valley": 31.270302208398046,
+   "Puerto Cabello - Moron coast": 5.676254750325625
+  },
+  "AD": {
+   "Catia La Mar": 58.807822475856504,
+   "Maiquetia airport": 79.628613323678,
+   "La Guaira": 92.2687841769422,
+   "Caracas valley": 44.37206242801636,
+   "Puerto Cabello - Moron coast": 45.576672898393745
+  }
+ },
+ "los_percentiles_bc": {
+  "0.5": -15.48936939239502,
+  "5": -6.8543925285339355,
+  "50": 4.510797500610352,
+  "95": 22.30883026123047,
+  "99.5": 38.359554290771484
+ },
+ "rewrap": {
+  "BC": {
+   "Valid pixels": 10804418,
+   "Max re-wrapping residual (rad)": 0.0001668453848792691,
+   "Pixels with residual > 1e-3 rad": 0,
+   "Min 2π cycles added": -17,
+   "Max 2π cycles added": 10,
+   "Unwrapped phase range (rad)": "-105.1 to 64.7"
+  },
+  "AD": {
+   "Valid pixels": 10815219,
+   "Max re-wrapping residual (rad)": 0.00030094571711311477,
+   "Pixels with residual > 1e-3 rad": 0,
+   "Min 2π cycles added": -28,
+   "Max 2π cycles added": 3,
+   "Unwrapped phase range (rad)": "-176.9 to 21.2"
+  },
+  "AB": {
+   "Valid pixels": 10808395,
+   "Max re-wrapping residual (rad)": 0.00019374692154456387,
+   "Pixels with residual > 1e-3 rad": 0,
+   "Min 2π cycles added": -1,
+   "Max 2π cycles added": 12,
+   "Unwrapped phase range (rad)": "-6.5 to 75.4"
+  },
+  "CD": {
+   "Valid pixels": 10797907,
+   "Max re-wrapping residual (rad)": 0.00018788979285930068,
+   "Pixels with residual > 1e-3 rad": 0,
+   "Min 2π cycles added": -14,
+   "Max 2π cycles added": 4,
+   "Unwrapped phase range (rad)": "-85.4 to 22.2"
+  }
+ },
+ "events": [
+  {
+   "Event": "us6000t7zc",
+   "Magnitude": 7.2,
+   "Type": "mww",
+   "Time (UTC)": "2026-06-24 22:04:31",
+   "Place": "20 km E of San Felipe, Venezuela",
+   "lon": -68.5564,
+   "lat": 10.3713,
+   "Depth (km)": 10,
+   "Review status": "reviewed",
+   "Origin updated (UTC)": "2026-09-04 15:40",
+   "Retrieved (UTC)": "2026-11-27 04:01"
+  },
+  {
+   "Event": "us6000t7zp",
+   "Magnitude": 7.5,
+   "Type": "mww",
+   "Time (UTC)": "2026-06-24 22:05:04",
+   "Place": "20 km W of Catia La Mar, Venezuela",
+   "lon": -67.2205,
+   "lat": 10.5955,
+   "Depth (km)": 10,
+   "Review status": "reviewed",
+   "Origin updated (UTC)": "2026-09-04 15:40",
+   "Retrieved (UTC)": "2026-11-27 04:01"
+  },
+  {
+   "Event": "us6000t9w3",
+   "Magnitude": 5.0,
+   "Type": "mb",
+   "Time (UTC)": "2026-06-24 22:54:00",
+   "Place": "30 km N of Catia La Mar, Venezuela",
+   "lon": -67.0282,
+   "lat": 10.8819,
+   "Depth (km)": 10,
+   "Review status": "reviewed",
+   "Origin updated (UTC)": "2026-09-04 15:40",
+   "Retrieved (UTC)": "2026-11-27 04:01"
+  }
+ ],
+ "baseline_positions_IW2": {
+  "A": 0.0,
+  "B": 61.09444808959961,
+  "C": -33.40166091918945,
+  "D": 4.716579437255859
+ }
+}

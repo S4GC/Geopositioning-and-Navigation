@@ -1,0 +1,28 @@
+capa,regla,afectados,decision
+catalogo,filas repetidas exactas,0,se quitarían; no hay
+catalogo,códigos repetidos,0,no hay; Codigo identifica la estación
+catalogo,sin coordenadas numéricas,0,se excluirían; no hay
+catalogo,"fuera de todos los polígonos (costa, islas, frontera)",147,se excluyen de los conteos por departamento
+catalogo,campo Departamento distinto del polígono que contiene la estación,339,se usa el polígono; el campo queda como lectura alternativa
+nivel,filas de un mensaje de error de la API incrustado en el CSV,5,se quitan
+nivel,filas repetidas exactas,1,se quitan
+nivel,"coordenadas (0, 0) en 2 estaciones",12249,se quitan: no se pueden ubicar
+nivel,lecturas de 500 m (techo del rango; posible saturación del sensor),34,se conservan; la mediana por estación las amortigua
+nivel,lecturas de 0 m,148929,se conservan: pueden ser el cero de la mira
+nivel,lecturas posteriores a 2019,90,se conservan; la serie útil termina en 2019
+nivel,estaciones fuera de todos los polígonos,4,se excluyen de los conteos por departamento
+nivel,estaciones cuyo campo Departamento no coincide con el polígono,21,ambigüedad: la herramienta informa ambos criterios
+precipitacion,filas de un mensaje de error de la API incrustado en el CSV,5,se quitan
+precipitacion,filas repetidas exactas,0,se quitarían; no hay
+precipitacion,registros sueltos fuera del periodo continuo (2021 y 2025),5,se quitan
+precipitacion,valores negativos,0,se excluirían; no hay
+precipitacion,días-estación incompletos (< 20 h con registros),2366,no entran en el acumulado diario
+precipitacion,"estaciones que no registran cada 10 min (5 o 60 min, entre otros)",91,por eso el promedio de registros del Trabajo I no tiene unidad de tiempo común
+precipitacion,estaciones con menos de 30 días completos,62,se excluyen de la métrica mm/día
+precipitacion,estaciones fuera de todos los polígonos,3,se excluyen
+emergencias,filas repetidas exactas,6471,se quitan (la herramienta permite contarlas para comparar)
+emergencias,filas con COORDENADAS distintas de '0',4,no alcanza para un cruce espacial: se asigna por el campo DEPARTAMENTO
+emergencias,filas cuyo 'DIVIPOLA' es el consecutivo de la fila anterior + 1,6305,no es un código DIVIPOLA: no se usa
+emergencias,departamento no reconocido tras normalizar el nombre,0,se excluirían
+emergencias,CODIGO EMERGENCIA repetido tras quitar duplicados exactos,36,se conservan: difieren en algún campo (posibles duplicados parciales)
+municipios,filas que son departamentos (MpCategor 0) o área en litigio (MpCategor 4),33,se excluyen

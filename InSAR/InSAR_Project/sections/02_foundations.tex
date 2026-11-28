@@ -1,0 +1,102 @@
+\section{Theoretical and Geodetic Foundations}\label{sec:foundations}
+
+This section gathers the relations used in the rest of the paper. Section~\ref{sec:method} refers back to them instead of restating them.
+
+\subsection{Reference Systems, Frames and Coordinates}\label{sec:foundations:geodesy}
+
+A terrestrial reference system defines the origin, orientation, scale and time evolution of an Earth-fixed coordinate system. A reference frame realises it through the coordinates and velocities of physical stations. The International Terrestrial Reference System is realised by the International Terrestrial Reference Frame, whose current version is ITRF2020~\cite{altamimi2023itrf2020}. WGS~84 is the system used by GNSS and by most geospatial software. In this work it supplies the reference ellipsoid (semi-major axis $a=\SI{6378137}{m}$, flattening $f=1/298.257223563$) and the geographic coordinates in which the products are distributed.
+
+A point is described by Earth-centred, Earth-fixed (ECEF) Cartesian coordinates $(X,Y,Z)$ or by geodetic latitude, longitude and ellipsoidal height $(\varphi,\lambda_g,h)$. The two are related by~\cite{iogp_gn72}
+\begin{equation}
+\begin{aligned}
+X &= (N+h)\cos\varphi\cos\lambda_g,\\
+Y &= (N+h)\cos\varphi\sin\lambda_g,\\
+Z &= \bigl(N(1-e^2)+h\bigr)\sin\varphi,\\
+N &= a\big/\sqrt{1-e^2\sin^2\varphi},
+\end{aligned}
+\label{eq:geod2ecef}
+\end{equation}
+with $e^2=2f-f^2$. The symbol $\lambda_g$ is used for longitude to avoid confusion with the radar wavelength $\lambda$. Displacements are naturally expressed in a local East--North--Up (ENU) frame centred at $(\varphi_0,\lambda_{g0})$, obtained from ECEF differences by the rotation
+\begin{equation}
+\begin{bmatrix} e\\ n\\ u\end{bmatrix}=
+\begin{bmatrix}
+-s_{\lambda} & c_{\lambda} & 0\\
+-s_{\varphi}c_{\lambda} & -s_{\varphi}s_{\lambda} & c_{\varphi}\\
+c_{\varphi}c_{\lambda} & c_{\varphi}s_{\lambda} & s_{\varphi}
+\end{bmatrix}
+\begin{bmatrix}\Delta X\\ \Delta Y\\ \Delta Z\end{bmatrix},
+\label{eq:enu}
+\end{equation}
+where $s_\varphi=\sin\varphi_0$, $c_\varphi=\cos\varphi_0$, $s_\lambda=\sin\lambda_{g0}$ and $c_\lambda=\cos\lambda_{g0}$. DEMs commonly store orthometric heights $H$ above a geoid. These must be converted to ellipsoidal heights through the geoid undulation $N_g$, $h=H+N_g$, before they are used in the geometric relations of Section~\ref{sec:geoloc}. Four kinds of coordinate operation are distinguished throughout~\cite{iogp_gn72}. A \emph{conversion} changes coordinate type within one datum, as \eqref{eq:geod2ecef} and \eqref{eq:enu} do. A \emph{map projection} is a conversion from geodetic to planar coordinates. A \emph{datum transformation} relates two different geodetic datums. A \emph{reference-frame transformation} relates two realisations, possibly at different epochs.
+
+\subsection{Radar Ranging and SAR Imaging}
+
+A monostatic radar measures the two-way delay $\tau$ of an echo, which gives the slant range $R=c\tau/2$. Range resolution is set by the bandwidth $B_r$ of the transmitted chirp after pulse compression. The ground-range resolution follows from the local incidence angle $\theta$ (Fig.~\ref{fig:sargeom})~\cite{curlander1991sar,moreira2013tutorial}:
+\begin{equation}
+\delta_R=\frac{c}{2B_r},\qquad \delta_{g}=\frac{\delta_R}{\sin\theta}.
+\label{eq:rangeres}
+\end{equation}
+Azimuth resolution is obtained by coherently combining the echoes received while a target remains in the antenna beam, which synthesises an aperture much longer than the physical antenna~\cite{moreira2013tutorial}. Resolution, which describes the separability of two scatterers, must be distinguished from pixel spacing, which is the sampling interval of the stored image. Both must also be distinguished from the sensitivity of the phase to range change, discussed below.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{\input{figures/schematics/sar_geometry}}
+\caption{Side-Looking SAR Geometry in the Cross-Track Plane. The slant range $R$ joins the antenna phase centre $\vect{S}$ and the scatterer $\vect{P}$; $\theta$ is the incidence angle with respect to the local vertical; $\hat{\vect{s}}$ is the unit vector from ground to satellite, which defines the positive sense of LOS displacement adopted in this paper.}
+\label{fig:sargeom}
+\end{figure}
+
+\subsection{Complex Signal and Single Look Complex Products}
+
+After demodulation, each resolution cell is represented by a complex number built from its in-phase ($I$) and quadrature ($Q$) components~\cite{ferretti2007tm19,ortega2026course}:
+\begin{equation}
+z = I + jQ = A\,e^{j\psi},\qquad \psi = -\frac{4\pi}{\lambda}R + \psi_s .
+\label{eq:slc}
+\end{equation}
+The amplitude $A$ describes the backscattered strength. The phase $\psi$ contains the two-way propagation term $-4\pi R/\lambda$ and a scattering term $\psi_s$. The latter results from the coherent sum of many elementary scatterers within the cell, is unknown, and varies randomly from cell to cell, which is why single-image phase appears as noise and amplitude shows speckle~\cite{ferretti2007tm19}. Only $\psi$ modulo $2\pi$ is observable. A Single Look Complex (SLC) product preserves $z$ in slant-range/azimuth geometry. A Ground Range Detected (GRD) product keeps only the multilooked, detected amplitude projected to ground range, so it cannot be used for phase interferometry~\cite{ortega2026course}.
+
+\subsection{Interferometric and Differential Phase}
+
+Two coregistered SLC images, $z_1$ (reference epoch $t_1$) and $z_2$ (secondary epoch $t_2$), form the interferogram $z_1z_2^{*}$, whose phase is
+\begin{equation}
+\Delta\phi=\arg\!\left(z_1z_2^{*}\right)=\frac{4\pi}{\lambda}\left(R_2-R_1\right)+\left(\psi_{s,1}-\psi_{s,2}\right).
+\label{eq:ifg}
+\end{equation}
+If the scattering term is unchanged, it cancels, and $\Delta\phi$ measures the range difference between the two acquisitions. That difference has several physical origins~\cite{hanssen2001radar}:
+\begin{equation}
+\begin{aligned}
+\Delta\phi={}&\Delta\phi_{\mathrm{flat}}+\Delta\phi_{\mathrm{topo}}+\Delta\phi_{\mathrm{defo}}\\
+&+\Delta\phi_{\mathrm{atm}}+\Delta\phi_{\mathrm{orb}}+\Delta\phi_{n}+2\pi k .
+\end{aligned}
+\label{eq:decomp}
+\end{equation}
+The flat-Earth and topographic terms arise because the two orbits are separated by a baseline whose component perpendicular to the LOS is $B_\perp$. For a height $h$ above the reference surface, the topographic term is approximately
+\begin{equation}
+\Delta\phi_{\mathrm{topo}}\approx\frac{4\pi}{\lambda}\frac{B_\perp\,h}{R\sin\theta},\qquad
+h_a=\frac{\lambda R\sin\theta}{2\,|B_\perp|},
+\label{eq:topo}
+\end{equation}
+where the height of ambiguity $h_a$ is the height difference that produces one $2\pi$ cycle~\cite{ferretti2007tm19,moreira2013tutorial}. $\Delta\phi_{\mathrm{defo}}$ is the deformation term of interest. $\Delta\phi_{\mathrm{atm}}$ is the differential propagation delay, $\Delta\phi_{\mathrm{orb}}$ the effect of orbit errors, $\Delta\phi_n$ the decorrelation noise, and $k$ the unknown integer ambiguity. The baseline also shifts the ground-wavenumber spectra of the two images relative to each other. Coherence is lost completely when the shift equals the range bandwidth, which defines the critical baseline~\cite{hanssen2001radar}.
+
+\subsection{Coherence and Decorrelation}
+
+The reliability of the phase is described by the coherence, estimated over a window of $L$ samples as~\cite{hanssen2001radar}
+\begin{equation}
+\hat\gamma=\frac{\left|\sum_{i=1}^{L} z_{1,i}\,z_{2,i}^{*}\right|}{\sqrt{\sum_{i=1}^{L}|z_{1,i}|^2\;\sum_{i=1}^{L}|z_{2,i}|^2}},\qquad 0\le\hat\gamma\le 1 .
+\label{eq:coh}
+\end{equation}
+Coherence decreases through geometric (baseline), temporal (changes of the scatterers), volumetric and thermal-noise decorrelation~\cite{hanssen2001radar}. The sample estimator is biased towards higher values for small $L$ and low true coherence~\cite{hanssen2001radar}. A high value indicates a consistent phase within the window; it does not identify the cause of that phase.
+
+\subsection{Phase Unwrapping, Displacement and Line-of-Sight Projection}
+
+The wrapped phase must be unwrapped to recover the integer cycles. Pixel-to-pixel integration is unambiguous only if the true phase difference between neighbouring samples is smaller than $\pi$~\cite{hanssen2001radar}; two-dimensional algorithms such as SNAPHU solve the problem as a statistical-cost network-flow optimisation~\cite{chen2001two}. With the sign convention of \eqref{eq:slc}--\eqref{eq:ifg}, an increase of range ($R_2>R_1$) gives $\Delta\phi>0$. Defining the LOS displacement $d_{\los}$ as positive towards the satellite (Fig.~\ref{fig:sargeom}), the unwrapped deformation phase $\Delta\phi_u$ converts to~\cite{ferretti2007tm19,ortega2026course}
+\begin{equation}
+d_{\los}=-\frac{\lambda}{4\pi}\,\Delta\phi_u ,
+\label{eq:phase2disp}
+\end{equation}
+so that one cycle corresponds to $\lambda/2$ of LOS motion. A three-dimensional displacement $\vect{u}=(u_E,u_N,u_U)$ in the local ENU frame is observed only through its projection on the unit vector $\hat{\vect{s}}$ from ground to satellite. For a right-looking sensor with incidence angle $\theta$ and heading $\alpha_h$ (clockwise from north),
+\begin{equation}
+d_{\los}=\hat{\vect{s}}\cdot\vect{u},\qquad
+\hat{\vect{s}}=\bigl(-\sin\theta\cos\alpha_h,\;\sin\theta\sin\alpha_h,\;\cos\theta\bigr).
+\label{eq:losproj}
+\end{equation}
+One LOS observation cannot determine three components. With near-polar orbits the north component is the least constrained, and separating east and vertical motion requires at least two viewing geometries~\cite{wright2004toward}. Accordingly, $d_{\los}$ is not interpreted in this paper as vertical, horizontal or east--west displacement.

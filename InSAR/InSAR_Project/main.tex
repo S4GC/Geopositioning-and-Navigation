@@ -1,0 +1,78 @@
+% =====================================================================
+% InSAR Venezuela 2026 -- Assignment 2, Geopositioning and Navigation
+% Universidad de Antioquia. IEEE conference template (IEEEtran, 2019).
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+% --- packages added for this manuscript --------------------------------
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{bm}
+\usepackage{siunitx}
+\sisetup{detect-all, group-digits=integer, group-minimum-digits=4}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,patterns,decorations.pathreplacing,fit}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+% --- project macros ------------------------------------------------------
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+\newcommand{\los}{\mathrm{LOS}}
+\newcommand{\vect}[1]{\bm{#1}}
+\graphicspath{{figures/}}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{DInSAR Study of Seismic Displacement from the June 2026 Northern Venezuela Earthquake Doublet Using a Cross-Satellite Sentinel-1A/1D Pair}
+
+\author{
+\IEEEauthorblockN{Olga Juliana Nossa Jim\'enez}
+\IEEEauthorblockA{\textit{Aerospace Engineering} \\
+\textit{Universidad de Antioquia}\\
+Medell\'in, Colombia \\
+olga.nossa@udea.edu.co}
+\and
+\IEEEauthorblockN{Santiago Andr\'es Guam\'a Chungan\'a}
+\IEEEauthorblockA{\textit{Aerospace Engineering} \\
+\textit{Universidad de Antioquia}\\
+Medell\'in, Colombia \\
+santiago.guama@udea.edu.co}
+\and
+\IEEEauthorblockN{David Miranda Franco}
+\IEEEauthorblockA{\textit{Aerospace Engineering} \\
+\textit{Universidad de Antioquia}\\
+Medell\'in, Colombia \\
+david.mirandaf@udea.edu.co}
+}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_foundations}
+\input{sections/03_study_area}
+\input{sections/04_data}
+\input{sections/05_methodology}
+\input{sections/06_geolocation_referencing}
+\input{sections/07_results}
+\input{sections/08_validation}
+\input{sections/09_discussion}
+\input{sections/10_conclusions}
+
+\appendices
+\input{sections/appA_reproducibility}
+\input{sections/appB_vh}
+
+\bibliographystyle{IEEEtran}
+\bibliography{bib/references}
+
+\end{document}

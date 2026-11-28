@@ -1,0 +1,102 @@
+\section{Study Area, Seismic Sequence and Geospatial Referencing}\label{sec:area}
+
+\subsection{Established Study Area}
+
+The study area is the ground coverage of the Sentinel-1 bursts processed on ascending relative orbit~33 (Table~\ref{tab:metadata}). Two processing runs share it. The interactive SNAP run documented in Section~\ref{sec:method} used all bursts of the IW1 and IW2 subswaths. The scripted run, which provides the quantitative results, selects from the annotation geolocation grids every burst of the three subswaths that intersects the onshore coastal belt between \ang{10.00}N and \ang{10.68}N and between \ang{68.9}W and \ang{66.2}W. This selection is IW1 bursts 1--5, IW2 bursts 1--3 and IW3 bursts 1--2 (Fig.~\ref{fig:studyarea}(a)). IW3 is added because the group's area of interest (AOI) straddles the IW2/IW3 boundary; the subswaths are merged before unwrapping (Section~\ref{sec:method}). The ten bursts cover both epicentres, the onshore part of the rupture from Yaracuy to La Guaira, the Caracas valley and a far-field reference area around Valencia. They exclude the open sea north of about \ang{10.7}N, which has no coherence.
+
+The AOI (shapefile in EPSG:3857) is a \SI{21}{km}~$\times$~\SI{4}{km} coastal strip from Catia La Mar to Macuto. The displacement changes sharply along it, so it is analysed as three separate zones between \ang{10.575}N and \ang{10.620}N (Fig.~\ref{fig:studyarea}(b)):
+\begin{itemize}
+\item \emph{Catia La Mar}, \ang{67.090}W--\ang{67.005}W, where the rupture comes onshore~\cite{nasaeo2026venezuela};
+\item the \emph{Maiquet\'ia airport} platform, \ang{67.005}W--\ang{66.965}W;
+\item \emph{La Guaira}, from Maiquet\'ia town to the port, \ang{66.965}W--\ang{66.890}W.
+\end{itemize}
+Six further zones sample the Caracas valley, Los Teques, Maracay, Valencia (the reference area $\mathcal{R}$), the Puerto Cabello--Mor\'on coast and the Henri Pittier coastal range (Fig.~\ref{fig:los}).
+
+\emph{Quantitative Location Check.} Open water decorrelates completely, but the SRTM DEM~\cite{farr2007srtm} gives Lake Valencia a flat surface, so terrain correction does not mask it. The coherence drop at its shore is therefore located solely by the range--Doppler geocoding of Section~\ref{sec:geoloc}, and can be tested against the independent OpenStreetMap shoreline~\cite{osm2026}. For eight sectors of the outward shore normal $(n_E,n_N)$, the median coherence was profiled against the signed distance to that shoreline. The local offset is the distance at which the profile crosses half-way between the water and land levels; a uniform geolocation shift $(\delta_E,\delta_N)$ predicts an offset of $\delta_E n_E+\delta_N n_N$. Pooling the four interferograms, which share the geocoding but have independent coherence, 17 sector estimates give a median absolute offset of \SI{24}{m}, 0.8 of the \SI{30}{m} output pixel. Their least-squares fit is $\delta_E=\SI{-4\pm9}{m}$ and $\delta_N=\SI{23\pm8}{m}$, with an rms residual of \SI{22}{m}. Five estimates from the \ang{67} and \ang{247} sectors deviate by 137--\SI{535}{m} in every pair. They reflect differences between the mapped outline and the June 2026 water line on the low-lying shores, not geolocation. Geolocation is therefore verified to within one output pixel.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{insar/fig_study_area_s1.pdf}
+\caption{Study Region. (a) Frame of Sentinel-1 image B (track 33, ascending) with its IW1--IW3 burst outlines, and the ten bursts processed in the scripted run (shaded); also shown are the processing region (dashed), the reference area $\mathcal{R}$ at Valencia, the group AOI (orange) and the epicentres. Filled symbols are the reviewed USGS solutions~\cite{usgs2026foreshock,usgs2026mainshock}. Hollow symbols are the superseded early automatic mainshock location and the foreshock marker of the NASA Earth Observatory map (Fig.~\ref{fig:nasamap}). (b) The AOI split into the Catia La Mar, Maiquet\'ia airport and La Guaira zones, together with the Caracas valley and Los Teques zones, the Caracas GNSS stations (approximate positions) and transects T1--T2. WGS~84 geographic coordinates (EPSG:4326); land and lakes from Natural Earth~\cite{naturalearth}.}
+\label{fig:studyarea}
+\end{figure*}
+
+\subsection{Seismotectonic Setting and the 24 June 2026 Doublet}
+
+Northern Venezuela lies on the boundary between the Caribbean and South American plates. That boundary is dominated by right-lateral strike-slip faulting along the coastal San Sebasti\'an fault system and the Bocon\'o fault~\cite{nasaeo2026venezuela,hanagan2026usgs}. Table~\ref{tab:events} lists the reviewed source parameters of the two events. Both W-phase moment tensors are almost pure double couples (93\,\% and 96\,\%), with one nodal plane striking nearly E--W and a rake close to $\pm\ang{180}$. Taking the E--W plane, both events are right-lateral strike-slip ruptures, consistent with the plate-boundary kinematics. The scalar moments, \SI{7.28e19}{N.m} and \SI{2.12e20}{N.m}, give $M_w$~7.2 and 7.5. The USGS finite-fault model of the mainshock distributes slip on two segments. Both dip \ang{78}, strike \ang{81} and \ang{86}, and have a rake of \ang{-175}. Together they are about \SI{172}{km} long, extend eastwards from \ang{10.436}N, \ang{68.528}W, and reach a peak slip of \SI{1.8}{m} ($M_w$~7.54)~\cite{usgs2026mainshock}. The rupture therefore spans the coastal belt from Mor\'on to the airport. The USGS data release describes approximately 175--200~km of rupture on the Bocon\'o and San Sebasti\'an faults with little discrete surface rupture~\cite{hanagan2026usgs}. According to NASA, the rupture propagated eastwards offshore and returned onshore near the international airport north of Caracas~\cite{nasaeo2026venezuela}.
+
+The mainshock epicentre in the reviewed catalogue lies about \SI{140}{km} east of the early automatic solution (Fig.~\ref{fig:studyarea}). Maps prepared in the first days after the event, including the external map discussed below, show the early location.
+
+Both events occurred between the two acquisitions of the main pair (Fig.~\ref{fig:timeline}). The post-event image was acquired about 24.6~h after the mainshock. The B--C interferogram therefore records the cumulative displacement of the foreshock, the mainshock and about one day of aftershock and early post-seismic deformation, superimposed on the non-deformation terms of~\eqref{eq:decomp}. No part of the signal is attributed to an individual event in this work.
+
+\begin{table}[!t]
+\caption{Source Parameters of the 24 June 2026 Doublet}
+\label{tab:events}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Foreshock & Mainshock \\
+\midrule
+Catalogue ID (USGS) & us6000t7zc & us6000t7zp \\
+Magnitude & 7.2 $M_{ww}$ & 7.5 $M_{ww}$ \\
+Origin Time (UTC) & 22:04:31.8 & 22:05:04.1 \\
+Epicentre (lat, lon) & \ang{10.3713}N, \ang{68.5564}W & \ang{10.5955}N, \ang{67.2205}W \\
+Depth & \SI{10}{km} (fixed) & \SI{10}{km} (fixed) \\
+Nodal Planes$^{\dagger}$ & \ang{177}/\ang{79}/\ang{-16}; & \ang{355}/\ang{86}/\ang{-16}; \\
+ & \ang{270}/\ang{74}/\ang{-169} & \ang{86}/\ang{74}/\ang{-176} \\
+Scalar Moment $M_0$ & \SI{7.28e19}{N.m} & \SI{2.12e20}{N.m} \\
+W-Phase Centroid & \ang{10.736}N, \ang{68.223}W & \ang{10.615}N, \ang{68.038}W \\
+Centroid Depth & \SI{11.5}{km} & \SI{23.5}{km} \\
+Early Location$^{\ddagger}$ & -- & \ang{10.4351}N, \ang{68.4716}W \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{\columnwidth}{\scriptsize $^{\dagger}$Strike/Dip/Rake of the Reviewed W-Phase Moment Tensor. $^{\ddagger}$Early Automatic Solution, Superseded. Origins reviewed, last revised 4 Sep.\ 2026. Source: USGS ANSS catalogue~\cite{usgs2026foreshock,usgs2026mainshock}, accessed 27 Nov.\ 2026.}
+\end{table}
+
+\subsection{External Reference Map}
+
+The regional displacement map supplied as initial reference (Fig.~\ref{fig:nasamap}(a)) was published by NASA Earth Observatory. NISAR data acquired on 13 and 18 June (before) and on 25 and 30 June 2026 (after) were processed by the NISAR science team at NASA JPL with the Urgent Response system. That system relies on predicted orbits~\cite{nasaeo2026venezuela}. The map is labelled as east--west ground displacement, with up to \SI{60}{cm} of westward motion south of the eastern rupture segment. The accompanying text, however, describes red as motion east \emph{and up} and blue as motion west \emph{and down}~\cite{nasaeo2026venezuela}. This pairing of components is characteristic of a LOS projection rather than of a pure horizontal component.
+
+The map's ``Mainshock'' bullseye is the superseded early automatic location. Measured on the image, its ``Foreshock'' bullseye lies about \SI{13}{km} south and \SI{6}{km} west of the mainshock marker, at roughly \ang{10.35}N, \ang{68.52}W (Fig.~\ref{fig:studyarea}). The map is therefore treated here as preliminary context. Its quantitative counterpart, the NISAR products themselves, is used in Section~\ref{sec:validation}. Fig.~\ref{fig:nasamap}(b) shows our B--C result in the same colours and on the same $\pm$\SI{50}{cm} scale for visual comparison.
+
+\begin{figure}[!t]
+\centering
+\subfloat[NASA Earth Observatory Map (NISAR)]{\includegraphics[width=\columnwidth]{documentary/external/nasa_eo_venezuela_nisar_20260630.jpg}}\\
+\subfloat[Sentinel-1 B--C, Implied Westward Motion]{\includegraphics[width=\columnwidth]{insar/fig_westward_bc.pdf}}
+\caption{(a) External Reference Map of Ground Displacement Derived from NISAR Data Acquired on 13 and 18 June (Pre-Event) and 25 and 30 June 2026 (Post-Event). Reproduced from NASA Earth Observatory (map by L.~Dauphin; data E.~Fielding and the NISAR science team, NASA JPL)~\cite{nasaeo2026venezuela}. The mainshock marker corresponds to the superseded early location. (b) B--C LOS displacement converted to implied westward motion, $-d_{\los}/e_E$ under the assumption $u_N=u_U=0$. It uses the same palette orientation (blue = west) and limits as (a); stars mark the reviewed USGS epicentres.}
+\label{fig:nasamap}
+\end{figure}
+
+\subsection{Coordinate Reference Systems and Transformations}\label{sec:area:crs}
+
+The project's initial CRS, EPSG:3857 (WGS~84 / Pseudo-Mercator), is the CRS of the map view of the Copernicus Browser, where the products were searched and the area was inspected. It is therefore a visualisation CRS. It is not the CRS in which the radar data were processed or in which the displacement is measured. EPSG:3857 is defined by the method ``Popular Visualisation Pseudo Mercator'' (EPSG:1024)~\cite{iogp_gn72}:
+\begin{equation}
+x = a\,(\lambda_g-\lambda_{g0}),\qquad y = a\,\ln\tan\!\left(\frac{\pi}{4}+\frac{\varphi}{2}\right),
+\label{eq:webmerc}
+\end{equation}
+with $a=\SI{6378137}{m}$ and $\lambda_{g0}=0$. Equation~\eqref{eq:webmerc} applies spherical Mercator formulas to WGS~84 \emph{ellipsoidal} coordinates. The resulting projection is not conformal on the ellipsoid, and EPSG does not regard it as suitable for geodetic computation~\cite{iogp_gn72}. Its linear scale factor is close to $\sec\varphi$, about 1.015--1.019 between \ang{9.75}N and \ang{11}N. Projected distances over the study area therefore exceed ellipsoidal ground distances by roughly 1.5--1.9\,\%. A distance measured in EPSG:3857 is thus neither a ground distance nor a LOS displacement. The LOS displacement is a range change along $\hat{\vect{s}}$, measured by the phase in metres, and is independent of the map projection used to display it.
+
+Table~\ref{tab:crs} summarises the CRS chain. The selection polygon drawn in EPSG:3857 is converted to WGS~84 geographic coordinates for the catalogue query---the inverse of~\eqref{eq:webmerc}. The SLC products carry WGS~84 geodetic coordinates in their geolocation grids. Processing takes place in radar coordinates (slant range, azimuth time), and terrain correction maps the result to the output CRS through the operations of Section~\ref{sec:geoloc}.
+
+\begin{table}[!t]
+\caption{Coordinate Reference Systems Along the Workflow}
+\label{tab:crs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.30\columnwidth}p{0.32\columnwidth}@{}}
+\toprule
+Stage & Coordinates & Role \\
+\midrule
+Copernicus Browser & EPSG:3857 (Projected, m) & Visualisation and Product Selection \\
+Catalogue Footprint & WGS~84 Geographic & Product Search \\
+SLC Annotation & WGS~84 $(\varphi,\lambda_g,h)$ & Geolocation Grid \\
+Steps 1--11 & Radar (Range, Azimuth Time) & Interferometric Processing \\
+Orbits & ECEF & Geolocation (Section~\ref{sec:geoloc}) \\
+Step 12 Output & EPSG:4326 (WGS~84 Geographic), \ang{;;0.97} ($\approx$\SI{30}{m}) & Geocoded LOS Displacement \\
+\bottomrule
+\end{tabular}
+\end{table}

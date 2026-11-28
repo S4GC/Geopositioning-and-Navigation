@@ -387,3 +387,98 @@ def nisar_decomposition(gunw: dict, res: PairResult, asc: str, desc: str, ref_zo
     d_up = (la["e"] * td - ld["e"] * ta) / det
     s = gunw["s1_vector"]
     return (s[0] * d_east + s[2] * d_up).astype(np.float32), d_east, d_up
+
+
+# ------------------------------------------------------------------------------------------------
+# Geolocation check against an independent shoreline (OpenStreetMap, Lake Valencia)
+# ------------------------------------------------------------------------------------------------
+OSM_LAKE = cfg.LITERATURE / "osm_lago_de_valencia_relation225178.json"   # © OpenStreetMap contributors (ODbL)
+
+
+def osm_lake_polygon(path: Path = OSM_LAKE):
+    """Lake Valencia (Lago de Tacarigua, OSM relation 225178) as a shapely polygon in lon/lat."""
+    from shapely.geometry import LineString
+    from shapely.ops import linemerge, polygonize, unary_union
+    rel = json.loads(path.read_text())["elements"][0]
+    ring = lambda role: [LineString([(p["lon"], p["lat"]) for p in m["geometry"]]) for m in rel["members"]
+                         if m["type"] == "way" and m["role"] == role]
+    outer = unary_union(list(polygonize(linemerge(ring("outer")))))
+    inner = ring("inner")
+    return outer.difference(unary_union(list(polygonize(linemerge(inner))))) if inner else outer
+
+
+def geolocation_check(res: PairResult, band_m: float = 600.0, step_m: float = 30.0, sectors: int = 8, min_contrast: float = 0.02) -> dict:
+    """Shift between the SAR-observed and the OSM shoreline of Lake Valencia.
+
+    Open water decorrelates completely, while SRTM gives the lake a flat surface, so the lake is *not* masked by
+    terrain correction: the coherence drop at the shore is located purely by the SAR range-Doppler geocoding. For
+    each direction sector of the outward shore normal, the coherence profile against the signed distance to the
+    OSM shoreline is formed, and the distance where it crosses half-way between the water and land levels is the
+    local offset. A uniform geolocation shift (dE, dN) gives offset = dE·nE + dN·nN, fitted by least squares.
+    """
+    from rasterio import features
+    from rasterio.transform import from_origin
+    from scipy import ndimage as ndi
+    g = res.grid
+    dlon, dlat = abs(g.lon[1] - g.lon[0]), abs(g.lat[1] - g.lat[0])
+    lake = osm_lake_polygon()
+    tr = from_origin(g.lon[0] - dlon / 2, g.lat[0] + dlat / 2, dlon, dlat)
+    inside = features.rasterize([(lake, 1)], out_shape=g.shape, transform=tr).astype(bool)
+    sx, sy = dlon * 111320 * np.cos(np.radians(10.2)), dlat * 110600          # pixel size (m)
+    d_out, idx_out = ndi.distance_transform_edt(~inside, sampling=(sy, sx), return_indices=True)
+    d_in, idx_in = ndi.distance_transform_edt(inside, sampling=(sy, sx), return_indices=True)
+    signed = np.where(inside, -d_in, d_out)
+    rr, cc = np.indices(g.shape)
+    qr = np.where(inside, idx_in[0], idx_out[0]); qc = np.where(inside, idx_in[1], idx_out[1])
+    ve, vn = (cc - qc) * sx, -(rr - qr) * sy                                 # from nearest opposite pixel, outward
+    ve, vn = np.where(inside, -ve, ve), np.where(inside, -vn, vn)
+    norm = np.hypot(ve, vn) + 1e-9
+    ne, nn = ve / norm, vn / norm
+    band = (np.abs(signed) <= band_m) & res.valid & np.isfinite(res.coherence)
+    ang = np.degrees(np.arctan2(ne, nn)) % 360
+    rows = []
+    bins = np.arange(-band_m, band_m + step_m, step_m)
+    for s in range(sectors):
+        m = band & (ang >= s * 360 / sectors) & (ang < (s + 1) * 360 / sectors)
+        if m.sum() < 2000:
+            continue
+        prof = np.array([np.median(res.coherence[m & (signed >= a) & (signed < a + step_m)]) if (m & (signed >= a) & (signed < a + step_m)).sum() > 20 else np.nan
+                         for a in bins[:-1]])
+        centres = bins[:-1] + step_m / 2
+        water, land = np.nanmedian(prof[centres < -band_m / 2]), np.nanmedian(prof[centres > band_m / 2])
+        if not (land - water > min_contrast):
+            continue
+        half = (water + land) / 2
+        k = np.where((prof[:-1] < half) & (prof[1:] >= half))[0]
+        if k.size == 0:
+            continue
+        k = k[np.argmin(np.abs(centres[k]))]
+        x0 = centres[k] + step_m * (half - prof[k]) / (prof[k + 1] - prof[k])
+        rows.append({"sector (deg)": s * 360 / sectors + 180 / sectors, "nE": float(np.mean(ne[m])), "nN": float(np.mean(nn[m])),
+                     "pixels": int(m.sum()), "water γ": float(water), "land γ": float(land), "offset (m)": float(x0)})
+    tab = pd.DataFrame(rows)
+    A = tab[["nE", "nN"]].to_numpy()
+    sol, *_ = np.linalg.lstsq(A, tab["offset (m)"].to_numpy(), rcond=None)
+    resid = tab["offset (m)"].to_numpy() - A @ sol
+    return {"table": tab, "dE (m)": float(sol[0]), "dN (m)": float(sol[1]), "shift (m)": float(np.hypot(*sol)),
+            "rms residual (m)": float(np.sqrt(np.mean(resid ** 2))), "pixel (m)": float((sx + sy) / 2), "shore length (km)": float(lake.length * 110)}
+
+
+def geolocation_summary(results: dict, reject_m: float = 100.0) -> dict:
+    """Pool the per-sector shoreline offsets of several pairs (same geocoding, independent coherence) and fit one
+    shift, rejecting sectors whose offset exceeds ``reject_m`` (shoreline changes, e.g. along the flat west shore)."""
+    tabs = []
+    for name, r in results.items():
+        t = geolocation_check(r)["table"].assign(pair=name)
+        tabs.append(t)
+    t = pd.concat(tabs, ignore_index=True)
+    keep = t["offset (m)"].abs() <= reject_m
+    A = t.loc[keep, ["nE", "nN"]].to_numpy()
+    sol, *_ = np.linalg.lstsq(A, t.loc[keep, "offset (m)"].to_numpy(), rcond=None)
+    resid = t.loc[keep, "offset (m)"].to_numpy() - A @ sol
+    cov = np.linalg.inv(A.T @ A) * (resid @ resid) / max(len(resid) - 2, 1)
+    return {"table": t, "kept": int(keep.sum()), "rejected": int((~keep).sum()),
+            "rejected sectors (deg)": sorted(set(t.loc[~keep, "sector (deg)"].astype(int))),
+            "median |offset| kept (m)": float(t.loc[keep, "offset (m)"].abs().median()),
+            "dE (m)": float(sol[0]), "dN (m)": float(sol[1]), "σE (m)": float(np.sqrt(cov[0, 0])), "σN (m)": float(np.sqrt(cov[1, 1])),
+            "rms residual (m)": float(np.sqrt(np.mean(resid ** 2)))}

@@ -1,0 +1,29 @@
+\section{Discussion and Limitations}\label{sec:discussion}
+
+\emph{Seismotectonic Interpretation.} The LOS field, the GNSS offsets and the NISAR products describe one consistent kinematic picture. The block south of the coastal San Sebasti\'an--Mor\'on system moved westward and the block north of it, around Golfo Triste and Tucacas, eastward. This is right-lateral motion on an east--west fault, as predicted by the east--west nodal planes of the reviewed moment tensors: \ang{86}/\ang{74}/\ang{-176} for the mainshock and \ang{270}/\ang{74}/\ang{-169} for the foreshock. Both are nearly pure strike slip, with a dip-slip component of only 4--\ang{11}. The motion of the southern block decays with distance from the coast: about \SI{60}{cm} or more of LOS at La Guaira (A--D, NISAR), about \SI{30}{cm} at Caracas, about \SI{12}{cm} at Los Teques and about \SI{11}{cm} at Maracay. That is the expected profile of a near-surface strike-slip rupture running just offshore.
+
+The sharp contrast along the AOI is diagnostic. Catia La Mar, at the onshore end of the rupture, moves little or even eastward at its western tip, whereas the airport and La Guaira move strongly westward. The place where NASA locates the rupture returning to land~\cite{nasaeo2026venezuela} is thereby resolved, between Catia La Mar and the airport.
+
+The small dip-slip components of the moment tensors, and the GNSS uplift of \SIrange{3}{4}{cm} at Caracas--La Guaira~\cite{siggma2026preliminary}, indicate a vertical motion of a few centimetres. With one LOS geometry it cannot be separated from horizontal motion. The NISAR east/up solution at Puerto Cabello ($|u_U|\lesssim\SI{4}{cm}$) supports treating the signal as mostly horizontal. The regional transpression that built the Cordillera de la Costa is not resolved by this single event.
+
+\emph{The Coastal Range as the Decisive Limitation.} The most important result of the multi-pair analysis is negative: within one week, C-band coherence over the forested coastal range is too low to carry the phase from the inland basins to the coast. Every coastal block is therefore connected to the rest of the interferogram through a few noisy pixels, and its integer level is effectively free. The re-wrapping check is perfect, the fringes are clear, and the null pairs are quiet, yet the coastal values of B--C are about seven to nine fringes too low. Only an independent observation can reveal this: here, the temporal closure of four pairs, GNSS and L-band data. The A--D pair happened to choose levels that agree with NISAR and GNSS in the east. In the west it overshoots by about four fringes, so no single Sentinel-1 pair is correct everywhere. The defensible statement is block by block:
+\begin{itemize}
+\item Caracas: $\approx+\SI{30}{cm}$;
+\item Catia La Mar: $\approx+\SI{38}{cm}$;
+\item Maiquet\'ia airport: $\approx+\SI{52}{cm}$;
+\item La Guaira: $\approx+\SI{61}{cm}$ or more;
+\item Puerto Cabello: $\approx+\SI{15}{cm}$;
+\end{itemize}
+all relative to Valencia, with the B--C AOI values of +10, +25 and \SI{37}{cm} as lower bounds.
+
+\emph{Other Limitations.} Several limitations follow from the data configuration.
+\begin{itemize}
+\item \emph{Single Viewing Geometry.} Each pair provides one LOS projection of the three-dimensional displacement~\eqref{eq:losproj}. The westward motions quoted here assume $u_N=u_U=0$, and their uncertainty grows with any vertical motion near the coast.
+\item \emph{Troposphere.} In this humid tropical setting the null pairs carry basin-to-coast steps of $\pm$5--\SI{13}{cm} without fault structure. They are consistent with turbulent and stratified tropospheric delays and with residual integer offsets, and they set the practical floor of about \SIrange{3}{5}{cm} for any single-pair value. No tropospheric correction was applied.
+\item \emph{Ionosphere.} Its effect is minor at C-band over these distances, but it is the dominant long-wavelength term of the L-band products, which is why NISAR was used only for local level differences.
+\item \emph{Reference Area.} $\mathcal{R}$ may itself have moved coseismically. All values are relative, and only the GNSS comparison ties them to an absolute frame, at two stations whose exact coordinates are not published.
+\item \emph{Post-Seismic Content.} The intervals contain about one (B--C) and seven (A--D) post-seismic days. C--D bounds the first week's afterslip below the noise floor, but this is not proof of its absence.
+\item \emph{Interactive Run.} It processed IW1 and IW2 as separate products with different multilooking, so its two subswaths carry independent constants.
+\end{itemize}
+
+\emph{Observations That Would Resolve the Ambiguities.} The remaining uncertainties point to specific additional data: a descending Sentinel-1 pair, to separate east and vertical motion; GNSS sites on the coast at Catia La Mar, the airport, La Guaira and Puerto Cabello, to fix the levels of the isolated blocks; a multi-temporal stack with short-baseline networks, whose redundancy constrains integer cycles through closure; tropospheric correction from weather models; and a joint inversion of L- and C-band data that uses the L-band coherence on the forested slopes to guide the C-band unwrapping.

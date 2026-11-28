@@ -1,0 +1,20 @@
+\section{Computational Reproducibility and Data Availability}\label{app:repro}
+
+\emph{Code and Structure.} The processing and analysis code is in the project folder \texttt{InSAR/}~\cite{group4_2026pipeline}:
+\begin{itemize}
+\item \texttt{src/}: Python package. It contains configuration, SNAP \texttt{gpt} wrapper, SNAPHU control and re-wrapping check, analysis, validation, Earthdata access and plotting.
+\item \path{insar_venezuela_2026.ipynb}: an English notebook that orchestrates the package and interprets every output.
+\item \texttt{data/}: input SAFE archives and the AOI shapefile.
+\item \texttt{proceso/}: all products, git-ignored.
+\end{itemize}
+All parameters are set in \path{src/config.py}: scene catalogue, pairs, processing region, multilooking, SNAPHU settings, analysis zones, reference area and transects. Burst ranges are computed from the annotation geolocation grids rather than hard-coded. The figures of this paper are produced from the cached products by \path{InSAR_Project/scripts/figures/fig_insar.py}, which also writes every quoted number to \path{figures/insar/numbers.json}.
+
+\emph{Software.} ESA SNAP 14.0.0 (\texttt{gpt}), SNAPHU 2.0.4 and Python 3.14, with packages managed by \texttt{uv} (NumPy, pandas, Matplotlib, rasterio, GeoPandas, SciPy, h5py). \texttt{gpt} and \texttt{snaphu} are located automatically on Linux, macOS and Windows.
+
+\emph{Input Data.} The inputs are the four Sentinel-1 IW SLC products of Table~\ref{tab:pairs} from the Copernicus Data Space Ecosystem, verified by MD5 against their manifests; POEORB orbits and SRTM 1-arcsec tiles, downloaded automatically by SNAP; USGS ComCat records (reviewed origins, moment tensors, finite-fault model); NISAR L2 GUNW subsets read from the ASF DAAC with an Earthdata Login~\cite{nisar2026gunw}; the NASA GIS ImageServer layers; the OpenStreetMap outline of Lake Valencia; and Natural Earth land polygons. All external responses are cached in \texttt{proceso/literature/}. Credentials are read from a git-ignored \texttt{.env} file and are never written to outputs.
+
+\emph{Execution.} \texttt{python -m src.pipeline BC AB CD AD} runs or resumes the chain. Every step is skipped if its product and completion marker exist. The B--C pair takes about \SI{18}{min} of SNAP processing and \SI{2.9}{h} of single-tile SNAPHU on a 12-core laptop with \SI{30}{GB} RAM. The notebook then executes in about \SI{5}{min} from the cached products (\texttt{jupyter nbconvert --execute}).
+
+\emph{Outputs.} Products are written in BEAM-DIMAP and exported as GeoTIFF in EPSG:4326 at \ang{;;0.97}: LOS displacement, coherence, wrapped and unwrapped phase, DEM height and incidence angle. The GeoTIFFs open directly in QGIS with the correct georeferencing.
+
+\emph{Verification of the Run.} Each pair passes the re-wrapping check (maximum residual below \SI{3e-4}{rad}). The notebook executes without errors from a clean kernel. The interactive and scripted B--C products agree as reported in Section~\ref{sec:validation}.

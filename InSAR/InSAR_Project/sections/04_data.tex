@@ -1,0 +1,128 @@
+\section{Sentinel-1 Data Acquisition}\label{sec:data}
+
+\subsection{Mission, Instrument and Interferometric Wide Swath Mode}
+
+Sentinel-1 carries a C-band SAR with a centre frequency of \SI{5.405}{GHz}, corresponding to $\lambda\approx\SI{5.55}{cm}$~\cite{torres2012gmes,ortega2026course}. Each satellite flies a near-polar, Sun-synchronous orbit with a 12-day repeat cycle of 175 orbits~\cite{sentiwiki2026s1mission}. Sentinel-1A was launched on 3 April 2014 and Sentinel-1D on 4 November 2025~\cite{sentiwiki2026s1mission}. Over land the instrument normally operates in Interferometric Wide swath (IW) mode. This mode covers a swath of about \SI{250}{km}, split into three subswaths (IW1--IW3), with incidence angles from about \ang{29.1} to \ang{46.0}~\cite{ortega2026course}.
+
+IW uses Terrain Observation by Progressive Scans (TOPS)~\cite{yague2016interferometric}. The antenna beam is switched cyclically between the subswaths and, within each burst, steered from backward to forward in azimuth (Fig.~\ref{fig:tops}). Consecutive bursts of a subswath overlap slightly. The steering makes the Doppler centroid vary linearly along each burst, so TOPS interferometry requires azimuth coregistration far more accurate than stripmap data~\cite{yague2016interferometric}.
+
+The terms used in this paper are kept distinct. A \emph{subswath} (IW1, IW2) is a range segment of the IW swath. The \emph{frequency band} (C-band) is the same for all subswaths. A \emph{polarisation channel} (VV or VH: vertical transmission, vertical or horizontal reception) describes the orientation of the electric field. In the products used here, VV and VH are recorded simultaneously for every subswath.
+
+\begin{figure}[!t]
+\centering
+\resizebox{0.92\columnwidth}{!}{\input{figures/schematics/tops_iw}}
+\caption{Plan View of the IW/TOPS Acquisition (Schematic). Bursts of the three subswaths are acquired cyclically and overlap slightly in azimuth; within each burst the beam is steered from backward to forward. IW3 is excluded from this study.}
+\label{fig:tops}
+\end{figure}
+
+\subsection{The Sentinel-1A/1D Cross-Satellite Pair}
+
+Table~\ref{tab:metadata} lists the two products as documented by the Copernicus Data Space Ecosystem. Both are IW Level-1 SLC slices on ascending relative orbit~33 with dual polarisation (VV+VH), and both were processed with the same version of the Sentinel-1 Instrument Processing Facility (IPF~004.03). The start-to-start temporal baseline is $B_t=\SI{604758.98}{s}=\SI{6.99953}{d}$. Fig.~\ref{fig:timeline} places the acquisitions relative to the doublet and to the constellation configuration.
+
+\begin{table*}[!t]
+\caption{Sentinel-1 Acquisition Metadata}
+\label{tab:metadata}
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Pre-Event (Reference) & Post-Event (Secondary) \\
+\midrule
+Product (Pre) & \multicolumn{2}{l}{\texttt{S1A\_IW\_SLC\_\_1SDV\_20260618T224250\_20260618T224320\_065030\_083236\_48BF.SAFE}} \\
+Product (Post) & \multicolumn{2}{l}{\texttt{S1D\_IW\_SLC\_\_1SDV\_20260625T224209\_20260625T224239\_003399\_005FB5\_8B0A.SAFE}} \\
+\midrule
+Satellite & Sentinel-1A & Sentinel-1D \\
+Sensing Start / Stop (UTC) & 2026-06-18 22:42:50.206525 / 22:43:20.036758 & 2026-06-25 22:42:09.188141 / 22:42:39.840597 \\
+Start Time from Ascending Node & \SI{153727.5}{ms} & \SI{153728.3}{ms} \\
+Absolute / Relative Orbit & 65030 / 33 & 3399 / 33 \\
+Orbit Direction & Ascending & Ascending \\
+Mode / Product Type / Level & IW / SLC / Level-1 & IW / SLC / Level-1 \\
+Polarisation Channels & VV, VH & VV, VH \\
+Subswaths Available / Used & IW1--IW3 / IW1--IW3$^{*}$ & IW1--IW3 / IW1--IW3$^{*}$ \\
+Slice Number / Total Slices & 1 / 8 & 1 / 8 \\
+Data-Take ID / Instrument Configuration ID & 537142 / 7 & 24501 / 5 \\
+Processor & Sentinel-1 IPF 004.03 & Sentinel-1 IPF 004.03 \\
+Product Size & \SI{7.71}{GB} & \SI{7.93}{GB} \\
+Precise Orbit (POEORB) & Generated 2026-07-08 07:04:58 & Generated 2026-07-15 07:16:20 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{\textwidth}{\scriptsize $^{*}$IW1 and IW2 in the interactive SNAP run; IW1--IW3 (ten bursts, merged) in the scripted run.}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{insar/fig_timeline_baselines.pdf}
+\caption{Acquisitions, Pairs and Perpendicular Baselines. Each acquisition is plotted at its date and at its perpendicular position relative to image A (IW2 mid-swath). Positions follow from chaining the SNAP baselines of A--B, B--C and C--D; the directly estimated A--D baseline, \SI{2.1}{m}, closes the chain within \SI{2.6}{m}. Lines join the four interferometric pairs. Between 9 and 23 June, Sentinel-1C was unavailable while it was manoeuvred to its final position; Sentinel-1A operations ended on 29 June~\cite{cdse2026reconfiguration,cdse2026final}. Earthquake origin times from the USGS catalogue.}
+\label{fig:timeline}
+\end{figure}
+
+The main pair was acquired during the transition of the constellation. Between 9 and 23 June, Sentinel-1C was manoeuvred to its final position and Sentinel-1A and Sentinel-1D ensured nominal operations. On 24 June Sentinel-1D adopted the observation scenario of Sentinel-1A, and Sentinel-1A operations ended on 29 June~\cite{cdse2026reconfiguration,cdse2026final}. The pair is therefore one of the last possible Sentinel-1A/1D combinations.
+
+Matching relative orbit numbers and pass directions are necessary, but not sufficient, for interferometric compatibility. The following conditions are considered for that purpose:
+\begin{itemize}
+\item \emph{Common Coverage and Burst Synchronisation.} TOPS interferometry requires the bursts of both acquisitions to image the same ground and to overlap in azimuth spectrum~\cite{yague2016interferometric}. Both products are slice~1 of their data takes and start \SI{0.8}{ms} apart in time from the ascending node, which indicates aligned slicing along the orbit. At burst level, the footprints computed from the annotation geolocation grids of B and C coincide. The same burst indices (IW1 1--5, IW2 1--3, IW3 1--2) therefore image the same ground, and the successful ESD estimation and deburst without phase jumps (Section~\ref{sec:method}) confirm the synchronisation.
+\item \emph{Orbital Geometry.} The UTC start times differ by \SI{41.02}{s} at practically identical time from the ascending node, so the two spacecraft crossed the node at different times of day. The actual separation of the two viewing positions is quantified by the perpendicular baseline. It must remain a small fraction of the critical baseline $B_{\perp,c}=\lambda R B_r\tan\theta/c$~\cite{hanssen2001radar}. For the B--C pair, $B_\perp$ is \SIrange{91}{99}{m} (Table~\ref{tab:pair}), whereas $B_{\perp,c}\approx\SI{7.4}{km}$ in IW2 ($R=\SI{874}{km}$, $B_r=\SI{56.5}{MHz}$, $\theta=\ang{39.2}$), a ratio of about 1.3\,\%. Geometric decorrelation is therefore negligible. The heights of ambiguity of \SIrange{128}{195}{m} make the pair insensitive to DEM errors of a few metres: a \SI{5}{m} SRTM error leaves 0.04 of a fringe, about \SI{1}{mm} of apparent LOS motion.
+\end{itemize}
+
+\begin{table}[!t]
+\caption{Interferometric Parameters of the B--C Pair (SNAP Metadata)}
+\label{tab:pair}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & IW1 & IW2 & IW3 \\
+\midrule
+Temporal Baseline $B_t$ & \multicolumn{3}{l}{\SI{6.99953}{d} (Start to Start)} \\
+Perpendicular Baseline $B_\perp$ & \SI{99.5}{m} & \SI{94.5}{m} & \SI{91.5}{m} \\
+Height of Ambiguity $h_a$ (SNAP) & \SI{127.9}{m} & \SI{162.5}{m} & \SI{195.4}{m} \\
+$h_a=\lambda R\sin\theta/(2B_\perp)$ & \SI{127.4}{m} & \SI{162.1}{m} & \SI{195.1}{m} \\
+Incidence Angle (Near--Far) & \ang{30.9}--\ang{36.6} & \ang{36.5}--\ang{41.9} & \ang{41.8}--\ang{46.0} \\
+Mid-Swath Slant Range $R$ & \SI{822.9}{km} & \SI{874.0}{km} & \SI{928.8}{km} \\
+Bursts Used (Scripted Run) & 1--5 & 1--3 & 1--2 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{\columnwidth}{\scriptsize Platform heading \ang{348.5}; range bandwidth \SI{56.5}{MHz}; slant-range resolution \SI{2.65}{m}; one fringe $=\lambda/2=\SI{2.77}{cm}$ of LOS change.}
+\end{table}
+
+\subsection{Extension to a Four-Image Sequence}
+
+Two epochs cannot separate deformation from atmospheric delay or from unwrapping errors. The previous and the next acquisitions on the same track were therefore added. They were identified in the Copernicus Data Space Ecosystem catalogue, downloaded file by file with MD5 verification against each product manifest, and limited to the VV channel (Table~\ref{tab:pairs}). The four images define four pairs:
+\begin{itemize}
+\item two coseismic pairs, B--C (7~days) and A--D (18~days);
+\item a pre-seismic null pair, A--B;
+\item a post-seismic pair, C--D.
+\end{itemize}
+The frames of A and D are cut at different along-track positions, so their burst numbers differ from those of B and C. For example, A uses IW1 bursts 5--9 and D IW1 bursts 3--7 for the same ground. Each image was therefore cut to the bursts whose centroid lies within the bursts selected for B. A--D has an almost zero perpendicular baseline (\SI{2.1}{m}, $h_a\approx\SI{7.3}{km}$), which makes it practically free of topographic residuals. All four images were processed with POEORB precise orbits.
+
+\begin{table}[!t]
+\caption{Four-Image Sequence and Interferometric Pairs (Track 33, Ascending, VV)}
+\label{tab:pairs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Image & Satellite & Start (UTC) & Abs.\ Orbit & Role \\
+\midrule
+A & Sentinel-1D & 2026-06-13 22:41:56 & 3224 & Previous \\
+B & Sentinel-1A & 2026-06-18 22:42:50 & 65030 & Pre-Event \\
+C & Sentinel-1D & 2026-06-25 22:42:09 & 3399 & Post-Event \\
+D & Sentinel-1C & 2026-07-01 22:41:49 & 8356 & Next \\
+\midrule
+Pair & Type & $B_t$ (d) & $B_\perp$ IW2 (m) & $h_a$ IW2 (m) \\
+\midrule
+B--C & Coseismic & 7.0 & 94.5 & 162 \\
+A--D & Coseismic & 18.0 & 2.1 & 7323 \\
+A--B & Pre-Seismic (Null) & 5.0 & 61.1 & 251 \\
+C--D & Post-Seismic & 6.0 & 38.1 & 403 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Information Contained in Each Pixel}
+
+For each subswath and polarisation, an SLC product stores, for every pixel in slant-range/azimuth geometry, the complex value $z=I+jQ$ of \eqref{eq:slc} as two 16-bit integers~\cite{ortega2026course}. Amplitude ($\sqrt{I^2+Q^2}$), intensity ($I^2+Q^2$) and phase ($\arg z$) are derived from these two numbers. Interferometry needs the phase, so it must start from SLC products; GRD products have discarded it. Each pixel is tied to a slant range and an azimuth time. Its geographic position is not stored with it but is computed through the geolocation of Section~\ref{sec:geoloc}.

@@ -1,0 +1,139 @@
+\section{Scientific Analysis and Results}\label{sec:results}
+
+\subsection{Analysis Methodology}
+
+All values in this section come from the scripted run. Each geocoded LOS field is referenced to the median of the reliable pixels in $\mathcal{R}$, following~\eqref{eq:dref}, and is summarised by the median of its reliable pixels in each zone of Fig.~\ref{fig:studyarea}. Medians are used because isolated unwrapping errors on decorrelated slopes produce heavy-tailed distributions. Profiles are medians in \SI{1}{km}-wide swaths sampled every \SI{250}{m}.
+
+The four pairs are compared on the B--C grid over the \num{1.80e6} pixels that are reliable in B--C and valid in all pairs. All displacement maps share one scale ($\pm\SI{50}{cm}$, blue towards the satellite, as on the NASA map). Each colour bar marks the actual minimum and maximum of the field, with an asterisk for values beyond the scale.
+
+\subsection{Coherence and Interferometric Fringes}
+
+Fig.~\ref{fig:phasecoh} shows the wrapped phase of the coseismic pair and the coherence of the four pairs. The mean coherence of B--C is 0.30 (median 0.27). Only 16.6\,\% of the valid pixels exceed the reliability threshold of 0.4, and 3.3\,\% exceed 0.6.
+
+Coherence follows land cover rather than the time span. The four pairs, from 5 to 18~days, have nearly the same mean coherence: 0.30 (A--B), 0.30 (B--C), 0.32 (C--D) and 0.31 (A--D). The urban areas keep it: the Caracas valley has a mean of 0.51 and 66\,\% reliable pixels, and Valencia 0.43. The forested Cordillera de la Costa loses it within days; in the Henri Pittier zone, for example, only 9\,\% of pixels are reliable. In tropical forest, C-band temporal decorrelation therefore saturates within the first revisit. The 18-day A--D pair is not less coherent than the 7-day pair, and its near-zero baseline even removes the small geometric term of B--C. The decorrelated mountain belt between the coastal strip and the inland basins is the decisive feature of this data set (Section~\ref{sec:results:closure}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{insar/fig_phase_coherence.pdf}
+\caption{Phase and Coherence. (a) Wrapped differential phase of B--C (topography removed, $8\times2$ looks, Goldstein $\alpha=1$); one colour cycle is $\lambda/2=\SI{2.77}{cm}$ of LOS change. (b) Zoom on the AOI and Caracas at full resolution. (c)--(f) Coherence of the four pairs with their mean and the fraction of pixels above $\hat\gamma=0.4$. Stars are the reviewed USGS epicentres, the dashed box is $\mathcal{R}$ and the AOI is outlined in orange.}
+\label{fig:phasecoh}
+\end{figure*}
+
+Three fringe systems stand out in Fig.~\ref{fig:phasecoh}(a)--(b), none of which follows the topography: (1) broad fringes north of the Mor\'on fault around Golfo Triste and Tucacas, near the $M_w$~7.2 epicentre; (2) a dense fan with more than one fringe per kilometre converging on the coast at Catia La Mar--Maiquet\'ia, which marks the onshore end of the rupture; and (3) a regular train of east--west fringes across the Caracas valley, whose spacing widens southwards as expected for displacement decaying with distance from a coastal fault.
+About 13 fringes (\SI{36}{cm}) separate the 1st and 99th percentiles of the eastern near field. Topographic residuals are excluded by the heights of ambiguity of Table~\ref{tab:pair}, and a stratified-atmosphere artefact would follow the contour lines of the range.
+
+\subsection{Coseismic LOS Displacement (B--C)}
+
+Fig.~\ref{fig:los} shows the B--C field over reliable pixels. The pattern is that of a right-lateral strike-slip rupture on an east--west fault. The \emph{southern block} is positive: it moved towards the ascending, right-looking satellite, which for nearly horizontal motion means westward. The signal grows towards the coast (Table~\ref{tab:zones}): about \SI{7}{cm} at Los Teques, \SI{11}{cm} at Maracay, \SI{21}{cm} in the Caracas valley and \SI{37}{cm} at La Guaira. The \emph{northern block} around Golfo Triste--Tucacas is negative, i.e. moving eastward. Its level relative to the south is not constrained, because the phase jump across the decorrelated fault zone is not observable. The sign change runs from the $M_w$~7.2 epicentre past Mor\'on and then offshore along the coast, which is the trace of the San Sebasti\'an--Mor\'on system. Over reliable pixels, the field ranges from \SI{-15.5}{cm} to \SI{38.4}{cm} (0.5th and 99.5th percentiles). That is the same order as ESA's preliminary ``$\approx\SI{30}{cm}$'' for the same dates~\cite{esa2026s1venezuela}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{insar/fig_los_bc.pdf}
+\caption{Coseismic LOS Displacement of B--C (18 to 25 June 2026) over Reliable Pixels ($\hat\gamma>0.4$), Relative to $\mathcal{R}$ at Valencia, over Hillshade. Positive (blue) is motion towards the satellite, essentially westward for this event. Dotted boxes are the analysis zones and lines T1--T3 the profiles. The colour bar marks the minimum and maximum of the field; values beyond $\pm\SI{50}{cm}$ are isolated pixels on decorrelated slopes.}
+\label{fig:los}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Zone Medians of the LOS Displacement Relative to $\mathcal{R}$ (cm) and B--C Coherence}
+\label{tab:zones}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Zone & $\bar\gamma$ & Rel.\ (\%) & B--C & $\bar v_{\los}$ (cm/d) & A--D & A--B & C--D \\
+\midrule
+Catia La Mar & 0.36 & 34 & 10.1 & 1.4 & 38.2 & $-4.9$ & 8.5 \\
+Maiquet\'ia Airport & 0.39 & 40 & 25.4 & 3.6 & 52.1 & $-5.5$ & 7.6 \\
+La Guaira & 0.33 & 25 & 36.6 & 5.2 & 60.7 & $-6.1$ & 6.6 \\
+Caracas Valley & 0.51 & 66 & 20.6 & 2.9 & 29.3 & $-2.4$ & 8.4 \\
+Los Teques & 0.41 & 42 & 7.4 & 1.1 & 12.5 & $-2.6$ & 5.6 \\
+Maracay & 0.38 & 37 & 10.6 & 1.5 & 11.0 & 3.5 & 0.2 \\
+Valencia ($\mathcal{R}$) & 0.43 & 48 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Puerto Cabello--Mor\'on & 0.33 & 25 & 3.2 & 0.5 & 25.3 & $-7.5$ & 12.8 \\
+Henri Pittier & 0.27 & 9 & 4.5 & 0.6 & 22.4 & $-6.5$ & 5.5 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{\columnwidth}{\scriptsize Medians of reliable pixels ($\hat\gamma>0.4$) of each pair. ``Rel.'': share of reliable B--C pixels. $\bar v_{\los}$: B--C median divided by $B_t=\SI{7.0}{d}$~\eqref{eq:rate}, a normalisation and not a velocity.}
+\end{table}
+
+\emph{The AOI, Zone by Zone.} The three AOI zones differ by a factor of 3.6. B--C gives \SI{10.1}{cm} at Catia La Mar, \SI{25.4}{cm} at the Maiquet\'ia airport and \SI{36.6}{cm} at La Guaira. The displacement increases eastwards along the AOI, away from the point where the rupture comes onshore at Catia La Mar~\cite{nasaeo2026venezuela}, towards La Guaira, which lies on the southern block close to the offshore fault trace. Catia La Mar has the largest internal scatter (\SI{5.2}{cm}), as expected for a zone that straddles the rupture end. A single ``AOI'' value would hide this gradient. The corresponding mean LOS rates over the 7-day interval are 1.4, 3.6 and \SI{5.2}{cm/d}~\eqref{eq:rate}. They only normalise a step that occurred within about one minute.
+
+\emph{Sensitivity to the Coherence Threshold.} Between $\hat\gamma>0.3$ and $\hat\gamma>0.6$, the share of pixels kept falls from 40\,\% to 3\,\%. Over the same range, the zone medians change by \SI{1.4}{cm} (Catia La Mar), \SI{1.7}{cm} (airport), \SI{0.7}{cm} (La Guaira) and \SI{0.1}{cm} (Caracas). The zone values therefore do not depend on the reliability threshold.
+
+\emph{Topography-Correlated Artefacts.} Over all reliable pixels, LOS rises by \SI{10.6}{cm} per kilometre of elevation ($R^2=0.30$). This is not an atmospheric artefact. The deforming southern block (Caracas at about \SI{900}{m}, Los Teques at about \SI{1240}{m}) is higher than the reference basin, so deformation and elevation are spatially correlated. In the far field south of \ang{10.33}N, where little deformation is expected, the slope drops to \SI{1.7}{cm/km} with $R^2=0.007$. Removing that trend reduces the scatter only from 5.61 to \SI{5.59}{cm}. A change in the vertically stratified troposphere, or a DEM error, would produce a far-field slope of several centimetres per kilometre with a substantial $R^2$; neither is present.
+
+\subsection{Multi-Pair Consistency, Noise Floor and Integer-Fringe Closure}\label{sec:results:closure}
+
+Fig.~\ref{fig:multipair} shows the other three pairs on the same scale, and Table~\ref{tab:noise} summarises their statistics.
+
+\emph{Reproducibility.} A--D reproduces the B--C pattern, with the same sign, the same lobes around Caracas and Maracay and the same gradient towards the coast. Over the common pixels the correlation is $r=0.66$, rising to $r=0.85$ once a plane is removed from the difference. The remaining residual has a median of \SI{-0.9}{cm} and a robust standard deviation of \SI{4.0}{cm}.
+
+\emph{Noise Floor.} Neither null pair shows a fault-shaped signal. Along the coastal belt, A--B lies between $-2$ and $\SI{-8}{cm}$ and C--D between $+5$ and $+\SI{13}{cm}$, with no structure at the fault (Table~\ref{tab:zones}). Over reliable pixels, A--B and C--D scatter by \SI{4.6}{cm} and \SI{5.1}{cm}, or by \SI{3.2}{cm} and \SI{2.5}{cm} after removing a plane (robust MAD 3.0 and \SI{2.2}{cm}). Coseismic values smaller than about twice this floor, \SIrange{5}{6}{cm}, should not be interpreted. The fitted ``ramps'' (0.15 and \SI{0.22}{cm/km}, north--south) are not smooth orbital gradients. C--D, for instance, stays at a nearly constant $+\SI{8}{cm}$ along the whole Caracas transect while Valencia and Maracay are at zero: a step between the inland basin and the coastal belt. C--D also shows no afterslip pattern above the noise floor in the first post-seismic week.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{insar/fig_multipair.pdf}
+\caption{Other Pairs and Temporal Closure on the Common $\pm\SI{50}{cm}$ Scale, Reliable Pixels Relative to $\mathcal{R}$. (a) Coseismic A--D (18~d). (b) Pre-seismic null pair A--B. (c) Post-seismic pair C--D. (d) Whole-fringe part $k\,\lambda/2$ of the closure A--D $-$ (A--B + B--C + C--D) on the B--C grid. Zero inland and $+6$ to $+9$ fringes on the coastal strip north of the range crest; dotted boxes are the analysis zones.}
+\label{fig:multipair}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Noise Floor, Ramps and Unwrapping Consistency of the Four Pairs}
+\label{tab:noise}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Pair & Rel.\ (\%) & $\sigma$ (cm) & $\sigma_{\mathrm{p}}$ (cm) & MAD$_{\mathrm{p}}$ (cm) & Ramp N (cm/km) & Cycles Added \\
+\midrule
+B--C & 16.6 & 9.5 & 6.0 & 4.6 & $-0.02$ & $-17$ to $+10$ \\
+A--D & 19.3 & 12.7 & 6.8 & 6.2 & 0.39 & $-28$ to $+3$ \\
+A--B & 18.3 & 4.6 & 3.2 & 3.0 & $-0.15$ & $-1$ to $+12$ \\
+C--D & 22.9 & 5.1 & 2.5 & 2.2 & 0.22 & $-14$ to $+4$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{\columnwidth}{\scriptsize Statistics over reliable pixels. $\sigma$: standard deviation; subscript p: after removing a least-squares plane. For B--C and A--D the scatter is coseismic signal, not noise. Maximum re-wrapping residual \SIrange{1.7e-4}{3.0e-4}{rad} in all pairs.}
+\end{table}
+
+\emph{Integer-Fringe Closure.} The wrapped phases of consecutive intervals add up, $\phi_{AD}=\phi_{AB}+\phi_{BC}+\phi_{CD}$ modulo $2\pi$, apart from small multilooking and filtering effects. Their unwrapped fields can therefore only disagree by whole fringes of $\lambda/2=\SI{2.77}{cm}$. The closure field confirms this. After removing the nearest whole number of fringes, the median remainder is 0.08 fringe (\SI{0.2}{cm}). The integer part $k$ (Fig.~\ref{fig:multipair}(d), Table~\ref{tab:closure}) is therefore a direct map of where the four unwrappings disagree: $k=0$ at Valencia (99\,\% of pixels), $\pm1$ at Maracay, Los Teques and Caracas (at least 97\,\%), $+9$ (about \SI{25}{cm}) in all three AOI zones, and $+6$ to $+8$ on the Mor\'on--Puerto Cabello coast and in the Tucacas lowlands.
+The C-band coherence of the coastal range is low in every pair, so SNAPHU links each coastal block to the rest of the scene through a few noisy pixels. The data therefore do not constrain its integer level. The A--D $-$ B--C difference shows the same steps: 3 fringes at Caracas (90\,\% of pixels), 9--10 in the AOI zones and 8 at Puerto Cabello. These steps explain the raw median of $+\SI{7.6}{cm}$ of A--D $-$ B--C and its \SI{0.39}{cm/km} ``ramp''. Closure proves that at least one pair is wrong in these blocks, but not which one. Section~\ref{sec:validation} uses independent data to decide.
+
+\begin{table}[!t]
+\caption{Dominant Whole-Fringe Disagreement $k$ per Zone}
+\label{tab:closure}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Zone & Closure $k$ (Share) & A--D $-$ B--C: $k$ (Share) & Median (cm) \\
+\midrule
+Catia La Mar & $+9$ (87\,\%) & $+10$ (83\,\%) & 28.2 \\
+Maiquet\'ia Airport & $+9$ (90\,\%) & $+9$ (51\,\%) & 26.5 \\
+La Guaira & $+9$ (58\,\%) & $+9$ (57\,\%) & 24.8 \\
+Caracas Valley & $+1$ (99\,\%) & $+3$ (90\,\%) & 8.5 \\
+Los Teques & $+1$ (99\,\%) & $+2$ (84\,\%) & 5.1 \\
+Maracay & $-1$ (97\,\%) & $0$ (58\,\%) & 0.2 \\
+Valencia ($\mathcal{R}$) & $0$ (99\,\%) & $0$ (46\,\%) & $-0.2$ \\
+Puerto Cabello--Mor\'on & $+6$ (68\,\%) & $+8$ (47\,\%) & 21.8 \\
+Henri Pittier & $+8$ (20\,\%) & $+8$ (17\,\%) & 17.6 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{\columnwidth}{\scriptsize $k$: mode of the integer number of fringes ($\lambda/2=\SI{2.77}{cm}$) over the zone's common reliable pixels; share in brackets. Median: A--D $-$ B--C in cm.}
+\end{table}
+
+\emph{Zone by Zone.} Fig.~\ref{fig:zones}(a) summarises the consequence. The two coseismic pairs agree within 1--\SI{3}{cm} at Maracay and Los Teques, but differ by \SI{9}{cm} at Caracas and by 22--\SI{28}{cm} in the AOI zones and on the western coast, while the null pairs stay within $\pm\SI{8}{cm}$. Panels (b)--(c) add the NISAR levels of Section~\ref{sec:validation}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{insar/fig_zones.pdf}
+\caption{Zone-by-Zone Comparison. (a) Medians of the four Sentinel-1 pairs relative to $\mathcal{R}$. (b) East of the coastal range, levels relative to the Caracas valley: B--C, A--D and NISAR GUNW A61 projected to the Sentinel-1 LOS; the error bar spans the NISAR values with and without ionospheric correction. (c) West, levels relative to Valencia, with the NISAR ascending (A162) and descending (D54) east/up solution.}
+\label{fig:zones}
+\end{figure*}
+
+\emph{VV and VH.} The interactive VH products of IW1 and IW2 agree with the scripted VV field at levels similar to the interactive VV products (Section~\ref{sec:validation}). The weaker, volume-dominated VH backscatter adds no information on the integer levels and is shown only in Appendix~\ref{app:vh}.

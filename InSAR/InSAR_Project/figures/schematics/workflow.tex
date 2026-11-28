@@ -1,0 +1,48 @@
+% Twelve-step DInSAR workflow (SNAP/SNAPHU), applied to each of the four
+% subswath-polarisation branches IW1-VV, IW1-VH, IW2-VV, IW2-VH.
+\begin{tikzpicture}[
+  font=\scriptsize, >={Stealth[length=1.8mm]},
+  stp/.style={draw, rounded corners=1.5pt, fill=black!6, minimum width=21mm, minimum height=9.5mm, align=center, inner sep=2pt},
+  data/.style={draw, minimum width=21mm, minimum height=7mm, align=center, inner sep=2pt},
+  ext/.style={draw, dashed, minimum width=14mm, minimum height=6mm, align=center, inner sep=2pt},
+  prod/.style={font=\tiny\itshape, text=black!70, align=center},
+  node distance=4.5mm and 3.8mm]
+  % row 1 and inputs
+  \node[stp] (s1) {1\\Product\\Inspection};
+  \node[data, left=7mm of s1, yshift=5.5mm] (a) {Sentinel-1A SLC\\18 Jun 2026 (Reference)};
+  \node[data, left=7mm of s1, yshift=-5.5mm] (d) {Sentinel-1D SLC\\25 Jun 2026 (Secondary)};
+  \node[stp, right=of s1] (s2) {2\\S-1 TOPS Split};
+  \node[stp, right=of s2] (s3) {3\\Apply Orbit File};
+  \node[stp, right=of s3] (s4) {4\\Back-Geocoding\\+ ESD};
+  \node[stp, right=of s4] (s5) {5\\Interferogram\\Formation};
+  \node[stp, right=of s5] (s6) {6\\TOPS Deburst};
+  % row 2 (right to left)
+  \node[stp, below=17mm of s6] (s7) {7\\Topographic\\Phase Removal};
+  \node[stp, left=of s7] (s8) {8\\Multilooking};
+  \node[stp, left=of s8] (s9) {9\\Goldstein\\Filtering};
+  \node[stp, left=of s9] (s10) {10\\SNAPHU\\Unwrapping};
+  \node[stp, left=of s10] (s11) {11\\Phase to\\Displacement};
+  \node[stp, left=of s11] (s12) {12\\Range-Doppler\\Terrain Corr.};
+  \node[data, left=6mm of s12] (out) {Geocoded LOS\\Displacement (m)};
+  % external inputs
+  \node[ext, above=4mm of s3] (orb) {Precise Orbit};
+  \node[ext, above=4mm of s4] (dem1) {DEM};
+  \node[ext, below=4mm of s7] (dem2) {DEM};
+  \node[ext, below=4mm of s12] (dem3) {DEM};
+  % flow
+  \draw[->] (a.east) -- (s1.west);
+  \draw[->] (d.east) -- (s1.west);
+  \foreach \u/\v in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s7/s8,s8/s9,s9/s10,s10/s11,s11/s12,s12/out}{\draw[->] (\u) -- (\v);}
+  \draw[->] (s6.south) -- (s7.north);
+  \draw[->] (orb) -- (s3);  \draw[->] (dem1) -- (s4);
+  \draw[->] (dem2) -- (s7); \draw[->] (dem3) -- (s12);
+  % intermediate products
+  \node[prod, below=0.6mm of s2] {subswaths $\times$ pol.,\\selected bursts};
+  \node[prod, below=0.6mm of s4] {coregistered stack};
+  \node[prod, below=0.6mm of s5] {$\Delta\phi$, $\hat\gamma$ (per burst)};
+  \node[prod, above=0.6mm of s9] {filtered $\Delta\phi$};
+  \node[prod, above=0.6mm of s10] {$\Delta\phi_u$};
+  \node[prod, above=0.6mm of s11] {$d_{\mathrm{LOS}}$ (radar geom.)};
+  % branch annotation
+  \node[draw, dotted, rounded corners, fit=(s2)(s6)(s7)(s12), inner sep=2.2mm, label={[font=\scriptsize]below:{interactive run: stages 2--12 per subswath (IW1, IW2; VV+VH) \quad scripted run: IW1--IW3 merged after stage 6 (VV), four pairs}}] {};
+\end{tikzpicture}

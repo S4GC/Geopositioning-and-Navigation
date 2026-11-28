@@ -1,0 +1,30 @@
+% Range-Doppler geolocation, schematic, not to scale.
+% Cross-section in the zero-Doppler plane: V(eta) points out of the page,
+% so the plane is seen edge-on as the line through S and P.
+\begin{tikzpicture}[>={Stealth[length=2mm]}, font=\footnotesize]
+  % ellipsoid and DEM surface
+  \draw[thick] (-0.6,0.2) .. controls (1.5,-0.1) and (4,-0.1) .. (6.4,0.25);
+  \node[anchor=north] at (0.1,0.05) {ellipsoid};
+  \draw[black!60] (0.4,0.07) -- (0.9,0.35) -- (1.5,0.15) -- (2.4,0.8)
+                  -- (3.0,0.3) -- (3.6,0.55) -- (4.2,0.03);
+  \node[black!60, anchor=west] at (3.9,0.55) {DEM surface ($h_{\mathrm{DEM}}$)};
+  % antenna and pixel positions (P on a DEM vertex)
+  \coordinate (S) at (1.2,4.3);
+  \coordinate (P) at (2.4,0.8);
+  % zero-Doppler plane trace: line through S and P, extended beyond both
+  \draw[black!50, dash dot] ($(S)!-0.28!(P)$) -- ($(S)!1.12!(P)$);
+  \node[black!60, anchor=west] at ($(S)!-0.26!(P)+(0.12,0)$) {zero-Doppler plane trace};
+  % slant range
+  \draw[thick] (S) -- (P) node[midway, right=3pt] {$R$};
+  % range sphere (arc of radius R centred at S, through P)
+  \draw[black!70] ($(S)+(-72:3.7)$) arc[start angle=-72, end angle=-50, radius=3.7];
+  \node[black!70, anchor=west] at ($(S)+(-50:3.7)+(0.08,0)$) {$|\vect{S}-\vect{P}|=R$};
+  % antenna position, velocity out of the page
+  \draw (S) circle (0.12);
+  \fill (S) circle (1.5pt);
+  \node[anchor=east] at ($(S)+(-0.2,0)$) {$\vect{S}(\eta)$};
+  \node[anchor=west] at ($(S)+(0.22,0)$) {$\vect{V}(\eta)$};
+  % pixel position
+  \fill (P) circle (2pt);
+  \node[anchor=east] at ($(P)+(-0.12,0.14)$) {$\vect{P}(\varphi,\lambda_g,h)$};
+\end{tikzpicture}
